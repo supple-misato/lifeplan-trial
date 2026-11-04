@@ -278,7 +278,9 @@ body[data-tab=intro]{background:#FDF0F4}body[data-tab=family]{background:#FFFAE3
 .cf-tbl2 tr.cf-hd td{position:sticky;z-index:4}
 .cf-tbl2 tr.cf-hd td:not(.ret){background:#fff}
 .cf-tbl2 tr:first-child.cf-hd td{background:#f9f9f7}
-.cf-tbl2 tr.cf-ag th,.cf-tbl2 tr.cf-ag td{padding:2px 8px;font-size:11px;line-height:1.3}
+.cf-tbl2 tr.cf-ag th,.cf-tbl2 tr.cf-ag td{padding:1px 8px;font-size:10.5px;line-height:1.2}
+.cf-tbl2 tr.cf-sub th,.cf-tbl2 tr.cf-sub td{padding:1px 8px;font-size:11.5px;line-height:1.3}
+.cf-all .cf-tbl2 tr.cf-sub th,.cf-all .cf-tbl2 tr.cf-sub td{padding:1px 1px;font-size:10.5px}
 .cf-all .cf-tbl2 tr.cf-ag th,.cf-all .cf-tbl2 tr.cf-ag td{padding:2px 1px;font-size:10px}
 .cf-tbl2.fx td{overflow:hidden}
 .cf-all .cf-tbl2 th,.cf-all .cf-tbl2 td{padding:5px 1px;font-size:10px}
@@ -694,7 +696,7 @@ setInterval(ihFp,800);ihGo(0);
 <div class="gd-h gd-h1"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>この欄は何のため？</div><p>ご相談者ご本人の基本情報です。生年月日とご職業から、年齢と年金の計算が始まります。</p>
 <div class="gd-h gd-h2"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M4 14h2l-2 4h2"/></svg></span>入力の手順</div><ol><li>お名前（フリガナも）を入力します。</li><li>生年月日を入力します。入力すると「現在○歳」と表示されます。</li><li>職業を選びます：会社員／公務員／パート／主婦（主夫）／学生／未就学児／なし。</li></ol>
 <div class="gd-h gd-h3"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>入力例</div><div class="gd-ex">お名前：山田 太郎／生年月日：1975年9月15日／職業：会社員</div>
-<div class="gd-h gd-h4"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span>よくある間違い・注意</div><ul><li><b>生年月日</b>を入れないと、年齢の表示やグラフの年齢軸が出ません。</li><li>職業は、年金（厚生年金）の計算に使われます。会社員・公務員・パートは厚生年金の対象として計算します。</li><li>入力すると、画面右上にご本人の名前と年齢が出ます。</li></ul>
+<div class="gd-h gd-h4"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span>よくある間違い・注意</div><ul><li><b>生年月日</b>を入れないと、年齢の表示やグラフの年齢軸が出ません。</li><li>職業は、年金（厚生年金）の計算に使われます。会社員・公務員は厚生年金の対象として計算します（パートは国民年金のみ。厚生年金に加入している場合は、年金の画面でねんきん定期便の見込み額を入力してください）。</li><li>入力すると、画面右上にご本人の名前と年齢が出ます。</li></ul>
 <div class="gd-h gd-h5"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>提案書への反映</div><p>提案書のご家族のページ、各ページの年齢表示に反映されます。</p>
 <div class="gd-back"><button type="button" onclick="gdBack()">◀ 元の画面に戻る</button></div></div></details><details class="gd-t" id="gd-t-spouse"><summary>配偶者欄の「お相手との関係」（家族構成）</summary><div class="gd-tb2">
 <div class="gd-h gd-h0"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>この画面のイメージ</div><img class="gd-shot" data-k="spouse" alt="">
@@ -822,7 +824,7 @@ setInterval(ihFp,800);ihGo(0);
 <div class="gd-h gd-h1"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>この欄は何のため？</div><p>公的年金（老齢基礎年金・老齢厚生年金）の受取額を、自動で概算する画面です。</p>
 <div class="gd-h gd-h2"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M4 14h2l-2 4h2"/></svg></span>入力の手順</div><ol><li>本人・配偶者それぞれの、自動計算された年金額を確認します（老齢基礎年金・老齢厚生年金）。</li><li>「ねんきん定期便の見込み額」があれば、「上書き（65歳から受け取る場合の額・万円/年）」に入力します。</li><li>「年金の受給開始年齢（60〜75歳）」を入力します。</li><li>「年間受取合計」と、世帯合計を確認します。</li></ol>
 <div class="gd-h gd-h3"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>入力例</div><div class="gd-ex">ねんきん定期便の見込み額 210万円／年　　受給開始年齢：65歳</div>
-<div class="gd-h gd-h4"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span>よくある間違い・注意</div><ul><li>加入月数は、「22歳就職〜退職年齢」（上限516月＝43年）で計算します。退職年齢は「退職・再雇用」の入力に連動します。</li><li>厚生年金の加算は、会社員・公務員・パートのみです。</li><li>繰上げは1か月あたり0.4％減、繰下げは1か月あたり0.7％増（75歳まで）で計算します。</li><li>在職老齢年金・加給年金・振替加算は考慮していません。</li></ul>
+<div class="gd-h gd-h4"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></span>よくある間違い・注意</div><ul><li>加入月数は、「22歳就職〜退職年齢」（上限516月＝43年）で計算します。退職年齢は「退職・再雇用」の入力に連動します。</li><li>厚生年金の加算は、会社員・公務員のみです（パートは国民年金のみで計算します。厚生年金に加入している場合は、ねんきん定期便の見込み額で上書きしてください）。</li><li>繰上げは1か月あたり0.4％減、繰下げは1か月あたり0.7％増（75歳まで）で計算します。</li><li>在職老齢年金・加給年金・振替加算は考慮していません。</li></ul>
 <div class="gd-h gd-h5"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>提案書への反映</div><p>提案書の年金のページ、キャッシュフロー表の老後の収入に反映されます。</p>
 <div class="gd-h gd-h6"><span class="gd-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg></span>参考（出典・2026年10月22日確認）</div><ul class="gd-src"><li><a href="https://www.nenkin.go.jp/oshirase/topics/2022/0401.files/02_0401kuriage.pdf" target="_blank" rel="noopener">日本年金機構：繰上げ受給の減額率（0.4％）</a></li><li><a href="https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/kuriage-kurisage/20140421-02.html" target="_blank" rel="noopener">日本年金機構：年金の繰下げ受給（0.7％・75歳まで）</a></li><li><a href="https://www.nenkin.go.jp/service/yougo/hagyo/hoshuhirei.html" target="_blank" rel="noopener">日本年金機構：老齢厚生年金の報酬比例部分（5.481/1000）</a></li></ul>
 <div class="gd-back"><button type="button" onclick="gdBack()">◀ 元の画面に戻る</button></div></div></details><details class="gd-t" id="gd-t-i-ch"><summary>児童手当（収入 ＞ 児童手当）</summary><div class="gd-tb2">
@@ -1105,6 +1107,10 @@ setInterval(ihFp,800);ihGo(0);
     <div class="fld"><label>返済の残り期間（年）</label><input type="number" id="h-ow-rm" placeholder="20" oninput="cOwn()" style="font-family:var(--mono);text-align:right"></div>
     <div class="fld"><label>年間のローン返済額（自動計算）</label><div class="cmp" id="h-ow-ya">－</div></div>
     <div class="fld" style="grid-column:1/-1"><label>完済予定／残りの返済総額（自動計算）</label><div class="cmp" id="h-ow-end">－</div></div>
+    <div class="fld"><label id="th-h-ow-py">繰り上げ返済の時期（〇年後）</label><input type="number" id="h-ow-py" placeholder="5" oninput="cOwn()"><div class="ah" id="h-ow-ph"></div></div>
+    <div class="fld"><label>繰り上げ返済額（万円）</label><input type="number" id="h-ow-pa" placeholder="200" oninput="cOwn()" style="font-family:var(--mono);text-align:right"></div>
+    <div class="fld"><label>短縮後の完済予定（期間短縮型）</label><div class="cmp" id="h-ow-pe">－</div></div>
+    <div class="fld"><label>利息軽減額</label><div class="cmp" id="h-ow-ps">－</div></div>
     </div>
     <label class="cbr" style="display:flex;margin:12px 0 8px"><input type="checkbox" id="h-ow-pair" onchange="cOwn()">ペアローン（夫婦それぞれがローンを組んでいる）</label>
     <div id="h-ow-pair-sec" class="fg" style="padding:0;display:none;margin-bottom:8px"><div class="fld"><label>本人の持分（%）</label><input type="number" id="h-ow-pct" placeholder="50" value="50" min="0" max="100" oninput="cOwn()" style="font-family:var(--mono);text-align:right"></div><div class="fld"><label>配偶者の持分（%）</label><div class="cmp" id="h-ow-pcts">50%</div></div><div class="ah" style="grid-column:1/-1">それぞれの団信（死亡時にローンが完済になる保険）は、ご本人の持分の分だけに働きます。必要保障額の計算に反映します。</div></div>
@@ -1132,7 +1138,7 @@ setInterval(ihFp,800);ihGo(0);
     <div id="lc-link-card" style="margin:4px 0 12px"><button type="button" class="btn-add" style="margin:0" onclick="goLc()">住宅ローン控除について →</button></div>
     <div class="card" id="house-chart-card" style="display:none">
       <div class="ch"><div class="ct">住居費の推移</div><div class="cv" id="house-peak" style="color:var(--rd)"></div></div>
-      <div style="padding:14px"><div id="house-fam-tbl"></div><div style="position:relative;width:100%;height:220px"><canvas id="house-chart"></canvas></div>
+      <div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="edu-vw" id="house-view"><button type="button" class="vb a" data-v="std" onclick="evSetView('house','std')">標準</button><button type="button" class="vb" data-v="all" onclick="evSetView('house','all')">全体</button></div><span class="mu" style="font-size:14px;white-space:normal">標準＝年ごとの表示（横にスクロール）／全体＝全期間を1画面に収めて表示</span></div><div style="padding:14px"><div style="overflow-x:auto"><div id="house-al"><div id="house-fam-tbl"></div><div style="position:relative;height:220px"><canvas id="house-chart"></canvas></div></div></div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;padding:10px 2px 4px;font-size:15px;color:var(--muted)">
         <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#97C459;margin-right:4px"></span>家賃</span>
         <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#378ADD;margin-right:4px"></span>住宅ローン返済</span>
@@ -1142,17 +1148,17 @@ setInterval(ihFp,800);ihGo(0);
     </div>
   </div>
   <div id="s-trv" class="sp2"><div class="dup-guide"><div class="dg-t">📝 入力の分け方（重複を防ぐために）</div><ul><li><b>このタブ</b>：現役期（退職前）の旅行を入れます。</li><li>退職後の旅行も、このタブに入れます（開始・終了の年を退職後に設定してください）。</li><li>普段の外食・日帰りレジャーは<b>生活費</b>の「教養娯楽」に入れます。</li></ul><div class="dup-warn" id="dup-trv"></div></div><div class="card"><div class="ch"><div class="ct">旅行計画（最大5件）</div><div class="cv" id="trv-g">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:500px"><thead><tr><th style="width:100px">行き先</th><th style="width:90px" id="th-trv-s">開始（年後）</th><th style="width:90px" id="th-trv-e">終了（年後）</th><th style="width:60px">頻度</th><th style="width:80px">年間金額（万円）</th><th style="width:65px">合計</th></tr></thead><tbody id="trv-tb"></tbody></table></div></div>
-    <div class="card" id="trv-chart-card" style="display:none"><div class="ch"><div class="ct">旅行費用の推移</div><div class="cv" id="trv-peak" style="color:var(--rd)"></div></div><div style="padding:14px"><div id="trv-fam-tbl"></div><div style="position:relative;width:100%;height:200px"><canvas id="trv-chart"></canvas></div></div></div>
+    <div class="card" id="trv-chart-card" style="display:none"><div class="ch"><div class="ct">旅行費用の推移</div><div class="cv" id="trv-peak" style="color:var(--rd)"></div></div><div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="edu-vw" id="trv-view"><button type="button" class="vb a" data-v="std" onclick="evSetView('trv','std')">標準</button><button type="button" class="vb" data-v="all" onclick="evSetView('trv','all')">全体</button></div><span class="mu" style="font-size:14px;white-space:normal">標準＝年ごとの表示（横にスクロール）／全体＝全期間を1画面に収めて表示</span></div><div style="padding:14px"><div id="trv-lgd" style="display:none;gap:14px;flex-wrap:wrap;padding:0 2px 8px;font-size:15px;color:var(--muted)"></div><div style="overflow-x:auto"><div id="trv-al"><div id="trv-fam-tbl"></div><div style="position:relative;height:200px"><canvas id="trv-chart"></canvas></div></div></div></div></div>
   </div>
   <div id="s-dur" class="sp2"><div class="card"><div class="ch"><div class="ct">耐久消費財（最大8件）</div><div class="cv" id="dur-g">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:500px"><thead><tr><th style="width:100px">項目</th><th style="width:90px" id="th-dur-s">開始（年後）</th><th style="width:90px" id="th-dur-e">終了（年後）</th><th style="width:60px">頻度</th><th style="width:80px">1回の金額（万円）</th><th style="width:65px">合計</th></tr></thead><tbody id="dur-tb"></tbody></table></div></div>
-    <div class="card" id="dur-chart-card" style="display:none"><div class="ch"><div class="ct">耐久消費財の推移</div><div class="cv" id="dur-peak" style="color:var(--rd)"></div></div><div style="padding:14px"><div id="dur-fam-tbl"></div><div style="position:relative;width:100%;height:200px"><canvas id="dur-chart"></canvas></div></div></div>
+    <div class="card" id="dur-chart-card" style="display:none"><div class="ch"><div class="ct">耐久消費財の推移</div><div class="cv" id="dur-peak" style="color:var(--rd)"></div></div><div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="edu-vw" id="dur-view"><button type="button" class="vb a" data-v="std" onclick="evSetView('dur','std')">標準</button><button type="button" class="vb" data-v="all" onclick="evSetView('dur','all')">全体</button></div><span class="mu" style="font-size:14px;white-space:normal">標準＝年ごとの表示（横にスクロール）／全体＝全期間を1画面に収めて表示</span></div><div style="padding:14px"><div id="dur-lgd" style="display:none;gap:14px;flex-wrap:wrap;padding:0 2px 8px;font-size:15px;color:var(--muted)"></div><div style="overflow-x:auto"><div id="dur-al"><div id="dur-fam-tbl"></div><div style="position:relative;height:200px"><canvas id="dur-chart"></canvas></div></div></div></div></div>
   </div>
   <div id="s-sec2" class="sp2"><div class="dup-guide"><div class="dg-t">📝 入力の分け方（重複を防ぐために）</div><ul><li><b>このタブ</b>：老後になってから<b>新しく起きる</b>支出だけを入れます（介護費用・施設への入居費・住まいのバリアフリー改修・医療の上乗せ など）。</li><li><b>医療費</b>：日常の通院・薬代は<b>生活費の「医療衛生」</b>で見ています。ここには、老後に増える分（入院・手術・高額療養費の自己負担など）の<b>上乗せ</b>だけを入れます。</li><li><b>日々の生活費・趣味・外食</b>：老後の分も含めて<b>「生活費」</b>に入れます（老後は下がる設定（％）で自動的に見直されます）。<b>旅行</b>は、退職後の分も<b>「旅行」</b>タブに入れてください。</li></ul><div class="dup-warn" id="dup-sec2"></div></div><div class="card" id="sec2-rj"><div class="ch"><div class="ct">退職・再雇用・年金の前提（「収入」タブで設定）</div><button type="button" class="btn-add" style="margin:0" onclick="goRj()">収入タブで変更</button></div><div style="padding:10px 14px;overflow-x:auto" id="sec2-rj-b"></div></div>
     <div class="card"><div class="ch"><div class="ct">セカンドライフ支出（老後に新しく起きる分・最大5件）</div><div class="cv" id="sec2-g">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:500px"><thead><tr><th style="width:100px">目的</th><th style="width:90px" id="th-sec2-s">開始（年後）</th><th style="width:90px" id="th-sec2-e">終了（年後）</th><th style="width:60px">頻度</th><th style="width:80px">年間金額（万円）</th><th style="width:65px">合計</th></tr></thead><tbody id="sec2-tb"></tbody></table></div></div>
-    <div class="card" id="sec2-chart-card" style="display:none"><div class="ch"><div class="ct">セカンドライフ支出の推移</div><div class="cv" id="sec2-peak" style="color:var(--rd)"></div></div><div style="padding:14px"><div id="sec2-fam-tbl"></div><div style="position:relative;width:100%;height:200px"><canvas id="sec2-chart"></canvas></div></div></div>
+    <div class="card" id="sec2-chart-card" style="display:none"><div class="ch"><div class="ct">セカンドライフ支出の推移</div><div class="cv" id="sec2-peak" style="color:var(--rd)"></div></div><div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="edu-vw" id="sec2-view"><button type="button" class="vb a" data-v="std" onclick="evSetView('sec2','std')">標準</button><button type="button" class="vb" data-v="all" onclick="evSetView('sec2','all')">全体</button></div><span class="mu" style="font-size:14px;white-space:normal">標準＝年ごとの表示（横にスクロール）／全体＝全期間を1画面に収めて表示</span></div><div style="padding:14px"><div id="sec2-lgd" style="display:none;gap:14px;flex-wrap:wrap;padding:0 2px 8px;font-size:15px;color:var(--muted)"></div><div style="overflow-x:auto"><div id="sec2-al"><div id="sec2-fam-tbl"></div><div style="position:relative;height:200px"><canvas id="sec2-chart"></canvas></div></div></div></div></div>
   </div>
   <div id="s-oth" class="sp2"><div class="dup-guide"><div class="dg-t">📝 入力の分け方（重複を防ぐために）</div><ul><li><b>固定資産税・都市計画税</b>：住居費として、<b>「住宅」タブ</b>（お住まいが持ち家の場合）に入力します。ここには入れません。</li></ul></div><div class="card"><div class="ch"><div class="ct">その他支出（最大8件）</div><div class="cv" id="oth-g">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:500px"><thead><tr><th style="width:100px">目的</th><th style="width:90px" id="th-oth-s">開始（年後）</th><th style="width:90px" id="th-oth-e">終了（年後）</th><th style="width:60px">頻度</th><th style="width:80px">年間金額（万円）</th><th style="width:65px">合計</th></tr></thead><tbody id="oth-tb"></tbody></table></div></div>
-    <div class="card" id="oth-chart-card" style="display:none"><div class="ch"><div class="ct">その他支出の推移</div><div class="cv" id="oth-peak" style="color:var(--rd)"></div></div><div style="padding:14px"><div id="oth-fam-tbl"></div><div style="position:relative;width:100%;height:200px"><canvas id="oth-chart"></canvas></div></div></div>
+    <div class="card" id="oth-chart-card" style="display:none"><div class="ch"><div class="ct">その他支出の推移</div><div class="cv" id="oth-peak" style="color:var(--rd)"></div></div><div style="padding:10px 14px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="edu-vw" id="oth-view"><button type="button" class="vb a" data-v="std" onclick="evSetView('oth','std')">標準</button><button type="button" class="vb" data-v="all" onclick="evSetView('oth','all')">全体</button></div><span class="mu" style="font-size:14px;white-space:normal">標準＝年ごとの表示（横にスクロール）／全体＝全期間を1画面に収めて表示</span></div><div style="padding:14px"><div id="oth-lgd" style="display:none;gap:14px;flex-wrap:wrap;padding:0 2px 8px;font-size:15px;color:var(--muted)"></div><div style="overflow-x:auto"><div id="oth-al"><div id="oth-fam-tbl"></div><div style="position:relative;height:200px"><canvas id="oth-chart"></canvas></div></div></div></div></div>
   </div>
   <div id="s-liv" class="sp2"><div class="dup-guide"><div class="dg-t">📝 入力の分け方（重複を防ぐために）</div><ul><li><b>教養娯楽</b>：日常の趣味・本・ジムなど。旅行は入れません（現役期も退職後も「旅行」タブ）。</li><li><b>医療衛生</b>：日常の通院・薬代・美容など。老後に増える医療・介護の上乗せは「セカンドライフ」に入れます。</li><li>保険料は「保険料」タブに入れ、ここには入れません。住居費（ローン・固定資産税など）は「住宅」「その他」に入れます。</li></ul><div class="dup-warn" id="dup-liv"></div></div>
     <div class="card"><div class="ch"><div class="ct">基本生活費（月額・円）</div><div class="cv" id="liv-total">0円／月</div></div>
@@ -1302,7 +1308,7 @@ setInterval(ihFp,800);ihGo(0);
     </div>
     <div class="nt"><strong>利回り（銀行・財形・NISA・iDeCo・投資信託・株式・債券・その他）</strong>：スイッチONで、各行の利回りを毎年の収入に加算します。銀行・財形の利回りは、金利（預金の利息）として入力します（初期値0.2％。0にすると利息なし）。スイッチOFFのときは、どの項目も積立のみ計上します。</div>
   </div>
-  <div id="s-i-nk" class="sp2"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px" id="nk-cards"></div><div class="nt" id="nk-note"><strong>計算方法</strong>：老齢基礎年金（<span id="nk-kiso">－</span>万円/年）＋老齢厚生年金（平均標準報酬額×5.481/1000×加入月数）。加入月数は「22歳就職〜退職年齢」（上限516月＝43年）で計算し、退職年齢は「退職・再雇用」タブの入力に連動します。会社員・公務員・パートのみ厚生年金加算。「ねんきん定期便の見込み額で上書き」には、<strong>65歳から受け取る場合の額</strong>を入れてください。<br><strong>受給開始年齢</strong>：繰上げは1か月あたり0.4％減（1962年4月1日以前生まれは0.5％減）、繰下げは1か月あたり0.7％増（75歳まで）。出典：日本年金機構・厚生労働省。在職老齢年金・加給年金・振替加算は反映していません。<br><strong>付加年金</strong>は基礎年金の上乗せです。付加年金がある場合は、それを含めた受給額を「ねんきん定期便の見込み額で上書き」に入力してください。<br><strong>⚠️ 将来的に年金受取額が減少する可能性・物価上昇リスクがあります。</strong>50歳以降はねんきん定期便の実額で上書きすることをおすすめします。</div></div>
+  <div id="s-i-nk" class="sp2"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px" id="nk-cards"></div><div class="nt" id="nk-note"><strong>計算方法</strong>：老齢基礎年金（<span id="nk-kiso">－</span>万円/年）＋老齢厚生年金（平均標準報酬額×5.481/1000×加入月数）。加入月数は「22歳就職〜退職年齢」（上限516月＝43年）で計算し、退職年齢は「退職・再雇用」タブの入力に連動します。会社員・公務員のみ厚生年金を加算します（パートは国民年金＝老齢基礎年金のみで計算。勤め先の厚生年金に加入している場合は、下の「ねんきん定期便の見込み額で上書き」に入力してください）。「ねんきん定期便の見込み額で上書き」には、<strong>65歳から受け取る場合の額</strong>を入れてください。<br><strong>受給開始年齢</strong>：繰上げは1か月あたり0.4％減（1962年4月1日以前生まれは0.5％減）、繰下げは1か月あたり0.7％増（75歳まで）。出典：日本年金機構・厚生労働省。在職老齢年金・加給年金・振替加算は反映していません。<br><strong>付加年金</strong>は基礎年金の上乗せです。付加年金がある場合は、それを含めた受給額を「ねんきん定期便の見込み額で上書き」に入力してください。<br><strong>⚠️ 将来的に年金受取額が減少する可能性・物価上昇リスクがあります。</strong>50歳以降はねんきん定期便の実額で上書きすることをおすすめします。</div></div>
   <div id="s-i-ch" class="sp2"><div class="card"><div class="ch"><div class="ct">児童手当（家族構成から自動計算）</div><div class="cv" id="ch-t">0万円/年</div></div><div id="ch-bd"></div><div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#F5F9F1;border-top:2px solid var(--border)"><div style="font-size:18px;font-weight:700">総受取見込み（家族合計・18歳まで）</div><div style="font-size:24px;font-weight:700;font-family:var(--mono);color:var(--gn)" id="ch-total">0万円</div></div></div><div class="nt"><strong>2024年10月改正後</strong>：0〜2歳 月1.5万円 ／ 3歳〜高校生 月1万円 ／ 第3子以降 月3万円（所得制限なし）<br>「第3子」は、上の子を<b>22歳になった年度末まで</b>含めて数えます（例：19歳・16歳・4歳なら、4歳の子が第3子として月3万円）。生年月日が未入力のお子様は、年齢0歳として数えます。</div></div>
   <div id="s-i-lc" class="sp2">
     <div class="card" id="lc-card"><div class="ch"><div class="ct">住宅ローン控除</div><button type="button" class="btn-add ex-ad" id="lc-back" title="「支出」タブの「住宅」に戻ります" onclick="goLcBack()">← 住宅へ戻る</button></div><div style="padding:10px 14px 0"><div style="display:flex;gap:8px;margin-bottom:12px"><button class="tbl a" id="lc-a" onclick="sLcM('auto')">新規購入（自動計算）</button><button class="tbl" id="lc-m" onclick="sLcM('manual')">購入済み（手入力）</button></div></div><div class="nt" style="margin:0 14px 10px">借入額（ローン残高）は、「支出」タブの「住宅」に入力した内容を自動で反映します（このページで書き換えることもできます）。控除額は収入側（キャッシュフローの「その他収入」）にのみ反映され、支出（住居費など）には含まれません。</div><input type="hidden" id="lc-has" value="yes"><div style="padding:0 14px"><div class="chkg" id="cg-lch"><label class="chki s" onclick="lcHasSet('yes')"><div class="ckd"></div>住宅ローン控除あり</label><label class="chki" onclick="lcHasSet('no')"><div class="ckd"></div>住宅ローン控除なし</label></div><div class="nt" id="lc-no-note" style="display:none;margin:0 0 10px">住宅ローン控除なしのため、控除額はキャッシュフローなどの数字に反映されません。（中古住宅などで、控除を受けられない場合に選びます）</div></div><div id="lc-auto"><div class="fg"><div class="fld"><label>借入額（万円）</label><input type="number" id="lc-ln" placeholder="3500" oninput="cLcLn()" style="font-family:var(--mono);text-align:right"><div class="ah" id="lc-ln-h"></div></div><div class="fld"><label>控除率（％）</label><input type="number" id="lc-rate" value="0.7" step="0.01" min="0" max="3" oninput="cLc();cLcM()" style="font-family:var(--mono);text-align:right"><div class="ah">初期値0.7%（変更できます）</div></div><div class="fld"><label>控除期間（いつから・何年間）</label><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><input type="number" id="lc-st" placeholder="購入と同時" step="1" min="0" oninput="cLc()" style="width:110px;font-family:var(--mono);text-align:right"><span id="lc-st-u">年後〜</span><input type="number" id="lc-yrs" value="13" step="1" min="1" max="15" oninput="cLc()" style="width:80px;font-family:var(--mono);text-align:right"><span>年間</span></div><div class="ah" id="lc-st-h">開始は空欄＝購入と同時（初期値13年間。どちらも変更できます）</div></div><div class="fld"><label>初年度控除額（世帯合計）</label><div class="cmp" id="lc-f">－</div></div><div class="fld"><label id="lc-t-l">13年間の控除総額（世帯合計）</label><div class="cmp" id="lc-t">－</div></div></div>
@@ -1321,7 +1327,7 @@ setInterval(ihFp,800);ihGo(0);
     <div style="font-size:16px;font-weight:700;margin:12px 0 6px">年ごとの控除額（見込み）</div><div id="lcs-years" style="margin-bottom:12px;overflow-x:auto"></div>
     </div></div></div>
   <div id="s-i-pt" class="sp2"><div class="card"><div class="ch"><div class="ct">個人年金・企業年金・共済の受取</div><div class="cv" id="pt-t">0万円</div></div><div style="padding:6px 14px 0;font-size:15px;color:var(--muted);line-height:1.7">公的年金のほかに受け取る年金を、種類を選んで入力します。<b>企業年金</b>（企業型DC・確定給付）は会社員、<b>小規模企業共済</b>は自営業の方に多い制度です。年金で受け取る場合は、開始と終了の年・1回の受取額を入れてください。<b>一時金で受け取る場合</b>は、開始と終了を同じ年にして、受取額に全額を入れます。</div><div style="overflow-x:auto"><table class="et" style="min-width:640px"><thead><tr><th style="width:140px">種類</th><th style="width:105px">金融機関名・会社名</th><th style="width:95px" id="th-pt-s">開始（年後）</th><th style="width:95px" id="th-pt-e">終了（年後）</th><th style="width:65px">頻度</th><th style="width:85px">受取金額（万円）</th><th style="width:70px">受取総額</th></tr></thead><tbody id="pt-tb"></tbody></table></div><div style="padding:8px 14px 12px"><button type="button" class="btn-add" id="nr-add-pt" onclick="nrAdd('pt')">＋ 行を追加</button></div></div></div>
-  <div id="s-i-gs" class="sp2"><div class="card"><div class="ch"><div class="ct">学資保険（最大2人分）</div><div class="cv" id="gs-t">0万円</div></div><div id="gs-bd" style="padding:14px"></div></div></div>
+  <div id="s-i-gs" class="sp2"><div class="card"><div class="ch"><div class="ct">学資保険（お子さま全員分）</div><div class="cv" id="gs-t">0万円</div></div><div id="gs-bd" style="padding:14px"></div></div></div>
   <div id="s-i-ky" class="sp2"><div class="card"><div class="ch"><div class="ct">解約返戻金</div><div class="cv" id="ky-t">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:400px"><thead><tr><th style="width:130px">金融機関名</th><th style="width:110px" id="th-ky-yr">解約時期（年後）</th><th style="width:100px">受取金額（万円）</th><th style="width:70px">合計</th></tr></thead><tbody id="ky-tb"></tbody></table></div><div style="padding:8px 14px 12px"><button type="button" class="btn-add" id="nr-add-ky" onclick="nrAdd('ky')">＋ 行を追加</button></div></div></div>
   <div id="s-i-oi" class="sp2"><div class="card"><div class="ch"><div class="ct">その他収入</div><div class="cv" id="oi-t">0万円</div></div><div style="overflow-x:auto"><table class="et" style="min-width:500px"><thead><tr><th style="width:110px">項目</th><th style="width:95px" id="th-oi-s">開始（年後）</th><th style="width:95px" id="th-oi-e">終了（年後）</th><th style="width:65px">頻度</th><th style="width:85px">金額（万円/年）</th><th style="width:70px">受取総額</th></tr></thead><tbody id="oi-tb"></tbody></table></div><div style="padding:8px 14px 12px"><button type="button" class="btn-add" id="nr-add-oi" onclick="nrAdd('oi')">＋ 行を追加</button></div></div></div>
   <button class="btn-next" onclick="sI()">保存してキャッシュフローへ →</button>
@@ -1349,6 +1355,8 @@ setInterval(ihFp,800);ihGo(0);
     <div class="cfs"><div class="cfm"><div class="cfml">世帯手取り年収</div><div class="cfmv" id="cf-inc">－</div></div><div class="cfm"><div class="cfml">その他収入合計</div><div class="cfmv" id="cf-oth">－</div></div><div class="cfm"><div class="cfml">年間収入合計</div><div class="cfmv" id="cf-exp">－</div></div><div class="cfm"><div class="cfml" id="cf-sur-l">生活費＋α（今年）</div><div class="cfmv" id="cf-sur">－</div></div></div>
     <div class="sl">収支内訳（初年度）</div>
     <div class="cf-bd" id="cf-bd"></div>
+    <div class="sl">現状把握一覧（貯蓄・保険・将来の受取・負債）</div>
+    <div id="cf-snap"></div>
     <div class="sl">ライフステージタイムライン</div>
     <div class="card"><div style="padding:12px 0;overflow-x:auto" id="tl-wrap"><div style="text-align:center;padding:16px;color:var(--muted)">「保存してキャッシュフローへ」ボタンを押すと表示されます</div></div></div>
     <div class="cf-vbar"><div class="cf-pg"><button type="button" class="cf-prev" onclick="cfSetPage(cfPage-1)">◀ 前の30年</button><span class="cf-pl"></span><button type="button" class="cf-next" onclick="cfSetPage(cfPage+1)">次の30年 ▶</button></div><span class="mu" style="font-size:14px;white-space:normal">30年ずつ1画面に表示（単位：万円）。タイムライン・グラフ・表の年は、同じ位置にそろえています。</span></div>
@@ -1450,6 +1458,7 @@ setInterval(ihFp,800);ihGo(0);
 <script>
 /* ══════════════════ STATE ══════════════════ */
 const S={f:{h:{name:'',dob:'',job:''},s:{name:'',dob:'',job:''},c:[],cnt:0},le:{edu:0,loan:0,rent:0},lcAct:{},lcUse:'est',edx:{juku:{},lsn:{}},inc:{hN:0,sN:0,savA:0,savB:0,rtH:0,rtS:0,lvTarget:null},ins:{keys:[0],next:1},cfAdj:{}};
+const PJK=['company','public'];   /* 厚生年金（老齢厚生・遺族厚生）の対象：会社員・公務員。パートは国民年金のみとして計算する（社会保険に加入している場合は、ねんきん定期便の見込み額で上書き） */
 const PJ=['company','public','part'],JL={company:'会社員',public:'公務員',part:'パート',spouse:'主婦（主夫）',student:'学生',preschool:'未就学児',none:'なし','':'未選択'};
 /* 老齢基礎年金 満額（年額・万円）: 毎年度改定されるため、更新時はここだけ書き換えればOK。現在値は令和8年度（2026年度）70,608円/月×12 */
 const KISO_NENKIN=84.73;
@@ -1490,7 +1499,7 @@ function penInfo(k){
   const f=S.f[k]||{},gross=parseFloat(document.getElementById(k==='h'?'ih-g':'is-g')?.value)||0,job=f.job;
   const ra=retAgeOf(k);
   const months=Math.max(0,Math.min(PEN_MAX_MONTHS,Math.round((ra-PEN_WORK_START_AGE)*12)));
-  const ks=PJ.includes(job)&&gross>0?Math.round(gross/12*0.8*10000*5.481/1000*months/10000):0;
+  const ks=PJK.includes(job)&&gross>0?Math.round(gross/12*0.8*10000*5.481/1000*months/10000):0;
   const ki=(gross>0||job)?KISO_NENKIN:0;
   const base0=ki+ks;
   const ovRaw=document.getElementById('pen-ov-'+k)?.value,hasOv=ovRaw!==undefined&&ovRaw!=='';
@@ -1632,7 +1641,8 @@ function edLayout(horizon){
   const al=document.getElementById('edu-al');if(al)al.classList.toggle('edu-all',edView==='all');
 }
 window.addEventListener('resize',()=>{if(edView==='all'){clearTimeout(window.__edRs);window.__edRs=setTimeout(()=>{try{bEduChart(true);}catch(e){}},150);}});
-function familyAgeTableHTML(startYr,horizon,al){
+function familyAgeTableHTML(startYr,horizon,al,dm){
+  const D=dm||EDU_AL;
   const ha=hA();
   const hNm=S.f.h.name||'本人';
   const hasS=!!S.f.s.dob,sNm=S.f.s.name||spLbl(),sAge0=sA();
@@ -1642,8 +1652,8 @@ function familyAgeTableHTML(startYr,horizon,al){
   let bodyRows=`<tr><th>${hNm}</th>${Array.from({length:horizon},(_,i)=>`<td>${ha+i}</td>`).join('')}${tailD}</tr>`;
   if(hasS)bodyRows+=`<tr><th>${sNm}</th>${Array.from({length:horizon},(_,i)=>`<td>${sAge0+i}</td>`).join('')}${tailD}</tr>`;
   kids.forEach(k=>{bodyRows+=`<tr><th>${k.nm}</th>${Array.from({length:horizon},(_,i)=>{const a=(k.age0===null?0:k.age0)+i;return`<td>${a<0?'－':a}</td>`;}).join('')}${tailD}</tr>`;});
-  if(al){const w=EDU_AL.lab+horizon*EDU_AL.col+EDU_AL.tot;
-    return`<table class="fam-age-tbl" style="table-layout:fixed;width:${w}px"><colgroup><col style="width:${EDU_AL.lab}px">${('<col style="width:'+EDU_AL.col+'px">').repeat(horizon)}<col style="width:${EDU_AL.tot}px"></colgroup><thead>${yrRow}</thead><tbody>${bodyRows}</tbody></table>`;}
+  if(al){const w=D.lab+horizon*D.col+D.tot;
+    return`<table class="fam-age-tbl" style="table-layout:fixed;width:${w}px"><colgroup><col style="width:${D.lab}px">${('<col style="width:'+D.col+'px">').repeat(horizon)}<col style="width:${D.tot}px"></colgroup><thead>${yrRow}</thead><tbody>${bodyRows}</tbody></table>`;}
   return`<div style="overflow-x:auto;margin-bottom:10px"><table class="fam-age-tbl"><thead>${yrRow}</thead><tbody>${bodyRows}</tbody></table></div>`;
 }
 function sA(){return cA(S.f.s.dob)||38;}
@@ -2078,9 +2088,22 @@ function ownInfo(){
   const g=id=>parseFloat(document.getElementById(id)?.value)||0;
   const bal=Math.max(0,g('h-ow-bal')),rate=Math.max(0,g('h-ow-rt')),rem=Math.max(0,Math.round(g('h-ow-rm')));
   const loanY=ownPmtY(bal,rate,rem);
+  /* 繰り上げ返済（期間短縮型）：購入見込みの方と同じ計算。返済額（月額）は変えず、繰り上げ後の完済時期を早める */
+  let remEff=rem,lumpYr=null,lumpAmt=0,pe=null,ps=null;
+  {const py=gv('h-ow-py',0),pa=g('h-ow-pa');
+   if(own&&loanY>0&&pa>0&&py>0&&py<rem){
+     const r=rate/100/12,n=rem*12,lY=bal*10000;
+     const mo=r>0?lY*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):lY/n;
+     let b=lY;for(let i=0;i<py*12;i++)b=b*(1+r)-mo;
+     b=Math.max(0,b-pa*10000);
+     const rm=b<=0?0:(r>0?Math.ceil(Math.log(mo/(mo-b*r))/Math.log(1+r)):Math.ceil(b/mo));
+     const nn=py*12+rm;
+     remEff=Math.ceil(nn/12);lumpYr=Math.round(py);lumpAmt=pa;
+     pe={yrs:Math.round((n-nn)/12),end:remEff};ps=Math.max(0,Math.round((mo*n-mo*nn)/10000-pa));
+   }}
   const upY=Math.round((g('h-ow-mg')*12/10000+g('h-ow-tx'))*10)/10;
   const pair=!!document.getElementById('h-ow-pair')?.checked;
-  return{own,loanY:own?loanY:0,rem:own&&loanY>0?rem:0,bal:own?bal:0,rate,upY:own?upY:0,mgY:Math.round(g('h-ow-mg')*12/10000*10)/10,txY:g('h-ow-tx'),pair:own&&pair,pairH:pairShare(own&&pair,'h-ow-pct')};
+  return{own,loanY:own?loanY:0,rem:own&&loanY>0?remEff:0,remOrig:own&&loanY>0?rem:0,lumpYr:own?lumpYr:null,lumpAmt:own?lumpAmt:0,pe,ps,bal:own?bal:0,rate,upY:own?upY:0,mgY:Math.round(g('h-ow-mg')*12/10000*10)/10,txY:g('h-ow-tx'),pair:own&&pair,pairH:pairShare(own&&pair,'h-ow-pct')};
 }
 function cOwn(){
   const o=ownInfo();
@@ -2088,8 +2111,12 @@ function cOwn(){
   const ps=document.getElementById('h-ow-pair-sec');if(ps)ps.style.display=document.getElementById('h-ow-pair')?.checked?'grid':'none';
   const pc=document.getElementById('h-ow-pcts');if(pc){const v=parseFloat(document.getElementById('h-ow-pct')?.value);pc.textContent=Math.round(100-Math.min(100,Math.max(0,isNaN(v)?50:v)))+'%';}
   if(ya)ya.textContent=o.loanY>0?o.loanY.toLocaleString()+'万円/年（月あたり約'+(Math.round(o.loanY/12*10)/10)+'万円）':'－';
-  const tot=Math.round(o.loanY*o.rem);
-  if(en)en.textContent=(o.loanY>0&&o.rem>0)?(new Date().getFullYear()+o.rem)+'年（本人'+(hA()+o.rem)+'歳）／約'+tot.toLocaleString()+'万円':'－';
+  const tot=Math.round(o.loanY*o.remOrig);
+  if(en)en.textContent=(o.loanY>0&&o.remOrig>0)?(new Date().getFullYear()+o.remOrig)+'年（本人'+(hA()+o.remOrig)+'歳）／約'+tot.toLocaleString()+'万円':'－';
+  {const pe=document.getElementById('h-ow-pe'),ps=document.getElementById('h-ow-ps'),ph=document.getElementById('h-ow-ph');
+   if(ph)ph.textContent=ht(document.getElementById('h-ow-py')?.value,hA());
+   if(pe)pe.textContent=o.pe?(new Date().getFullYear()+o.pe.end)+'年（本人'+(hA()+o.pe.end)+'歳／'+o.pe.yrs+'年短縮）':'－';
+   if(ps)ps.textContent=o.ps!==null?o.ps.toLocaleString()+'万円':'－';}
   if(nt){let m='';const g=id=>parseFloat(document.getElementById(id)?.value)||0;
     if(o.own&&g('h-ow-bal')>0&&g('h-ow-rm')<=0)m='返済の残り期間を入力すると、年間の返済額が計算されます。';
     else if(o.own&&g('h-ow-bal')>0&&!(g('h-ow-rt')>0))m='金利が空欄のため、利息なし（残高÷残り期間）で計算しています。金利を入力すると、利息を含めた返済額になります。';
@@ -2102,7 +2129,7 @@ function cOwn(){
 function ownLoanAt(i,hy,X){if(!hy.own)return 0;const end=(hy.buying&&hy.buyYr!==null)?Math.min(hy.ownRem,hy.buyYr):hy.ownRem;return i<end?hy.ownY:0;}
 function baseHouseAt(i,hy){return hy.own?(ownLoanAt(i,hy)+hy.ownUp):hy.rentY;}
 function cL(){try{cL_();}catch(e){console.error('cL()エラー:',e);}try{bHouseChart();}catch(e){console.error('bHouseChart()エラー:',e);}}
-function cL_(){const pr=parseFloat(document.getElementById('h-pr').value)||0;const dn=parseFloat(document.getElementById('h-dn').value)||0;const ln=houseLoan();document.getElementById('h-ln').textContent=ln>0?ln.toLocaleString()+'万円':'－';syncLcLn();try{cFee();}catch(e){}const yr=gv('h-yr',0);const hh=document.getElementById('h-yrh');if(hh)hh.textContent=ht(document.getElementById('h-yr')?.value,hA());const tm=parseFloat(document.getElementById('h-tm').value)||0;const rt=parseFloat(document.getElementById('h-rt2').value)||0;const res=document.getElementById('h-lr');if(ln<=0||tm<=0||rt<=0){res.style.display='none';return;}const r=rt/100/12,n=tm*12,lY=ln*10000;const mo=lY*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const tot=mo*n,int=tot-lY;document.getElementById('lr-m').textContent=Math.round(mo).toLocaleString()+'円';document.getElementById('lr-a').textContent=Math.round(mo*12/10000)+'万円';document.getElementById('lr-t').textContent=Math.round(tot/10000)+'万円';document.getElementById('lr-i').textContent=Math.round(int/10000)+'万円';document.getElementById('lr-e').textContent=(new Date().getFullYear()+yr+tm)+'年';res.style.display='grid';S.le.loan=Math.round(mo*12/10000);const py=gv('h-py',0,hA()+yr);const pa=parseFloat(document.getElementById('h-pa').value)||0;const ph=document.getElementById('h-ph');if(ph)ph.textContent=ht(document.getElementById('h-py')?.value,hA()+yr);if(pa>0&&py>0&&py<tm){let b=lY;for(let i=0;i<py*12;i++)b=b*(1+r)-mo;b=Math.max(0,b-pa*10000);const rm=r>0?Math.ceil(Math.log(mo/(mo-b*r))/Math.log(1+r)):Math.ceil(b/mo);const nn=py*12+rm;const saved=Math.round((tot-mo*nn)/10000);const newEnd=new Date().getFullYear()+yr+Math.ceil(nn/12);document.getElementById('h-pe').textContent=newEnd+'年（'+Math.round((n-nn)/12)+'年短縮）';document.getElementById('h-ps').textContent=saved.toLocaleString()+'万円';}else{document.getElementById('h-pe').textContent='－';document.getElementById('h-ps').textContent='－';}}
+function cL_(){const pr=parseFloat(document.getElementById('h-pr').value)||0;const dn=parseFloat(document.getElementById('h-dn').value)||0;const ln=houseLoan();document.getElementById('h-ln').textContent=ln>0?ln.toLocaleString()+'万円':'－';syncLcLn();try{cFee();}catch(e){}const yr=gv('h-yr',0);const hh=document.getElementById('h-yrh');if(hh)hh.textContent=ht(document.getElementById('h-yr')?.value,hA());const tm=parseFloat(document.getElementById('h-tm').value)||0;const rt=parseFloat(document.getElementById('h-rt2').value)||0;const res=document.getElementById('h-lr');if(ln<=0||tm<=0||rt<=0){res.style.display='none';return;}const r=rt/100/12,n=tm*12,lY=ln*10000;const mo=lY*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const tot=mo*n,int=tot-lY;document.getElementById('lr-m').textContent=Math.round(mo).toLocaleString()+'円';document.getElementById('lr-a').textContent=Math.round(mo*12/10000)+'万円';document.getElementById('lr-t').textContent=Math.round(tot/10000)+'万円';document.getElementById('lr-i').textContent=Math.round(int/10000)+'万円';document.getElementById('lr-e').textContent=(new Date().getFullYear()+yr+tm)+'年';res.style.display='grid';S.le.loan=Math.round(mo*12/10000);const py=gv('h-py',0,hA()+yr);const pa=parseFloat(document.getElementById('h-pa').value)||0;const ph=document.getElementById('h-ph');if(ph)ph.textContent=ht(document.getElementById('h-py')?.value,hA()+yr);if(pa>0&&py>0&&py<tm){let b=lY;for(let i=0;i<py*12;i++)b=b*(1+r)-mo;b=Math.max(0,b-pa*10000);const rm=r>0?Math.ceil(Math.log(mo/(mo-b*r))/Math.log(1+r)):Math.ceil(b/mo);const nn=py*12+rm;const saved=Math.max(0,Math.round((tot-mo*nn)/10000-pa));const newEnd=new Date().getFullYear()+yr+Math.ceil(nn/12);document.getElementById('h-pe').textContent=newEnd+'年（'+Math.round((n-nn)/12)+'年短縮）';document.getElementById('h-ps').textContent=saved.toLocaleString()+'万円';}else{document.getElementById('h-pe').textContent='－';document.getElementById('h-ps').textContent='－';}}
 
 /* ── ライフイベントテーブル ── */
 const EV={trv:{n:5,ph:['ハワイ','ヨーロッパ','国内旅行','アジア','その他']},dur:{n:8,ph:['車①買い替え','車②','自動車税①','自動車税②','車検①','車検②','家具家電','その他']},sec2:{n:5,ph:['介護費用','施設の入居費','バリアフリー改修','医療費（上乗せ）','その他']},oth:{n:8,ph:['奨学金返済','借入金返済','冠婚葬祭などの大きな出費','その他','','','','']}};
@@ -2111,6 +2138,40 @@ function cEv(k,i){const ha=hA();const sv=gv(k+'-s-'+i,NaN);const ev=gv(k+'-e-'+i
 
 /* ── ライフイベント（旅行・耐久消費財・セカンドライフ・その他）の年次推移グラフ ── */
 const EV_COLORS=['#378ADD','#97C459','#EF9F27','#E24B4A','#9B7FE0','#3CB4A4','#D97CB8','#C4A15A'];
+/* ── ライフイベントのグラフ（住居費・旅行・耐久消費財・セカンドライフ・その他）：教育費と同じく、標準＝年ごとの幅を固定して横スクロール／全体＝全期間を1画面に収める ── */
+const EV_VIEW={house:'std',trv:'std',dur:'std',sec2:'std',oth:'std'};
+function evSetView(k,v){
+  EV_VIEW[k]=v;
+  document.querySelectorAll('#'+k+'-view .vb').forEach(b=>b.classList.toggle('a',b.dataset.v===v));
+  if(k==='house')bHouseChart();else bEvChart(k);
+}
+function evDims(k,horizon){
+  const card=document.getElementById(k+'-chart-card');
+  if(EV_VIEW[k]==='all'){
+    const avail=card?card.clientWidth-28:0;
+    const lab=72,tot=8;
+    return{lab,tot,col:avail>0?Math.min(60,Math.max(18,Math.floor((avail-lab-tot)/horizon))):30};
+  }
+  return{lab:96,col:60,tot:8};
+}
+/* 年齢表とグラフの幅をそろえ、横スクロールできる枠を整える。戻り値は寸法 */
+function evAlign(k,startYr,horizon){
+  const D=evDims(k,horizon);
+  const fam=document.getElementById(k+'-fam-tbl');
+  if(fam)fam.innerHTML=familyAgeTableHTML(startYr,horizon,true,D);
+  const al=document.getElementById(k+'-al');
+  if(al){al.style.width=(D.lab+horizon*D.col+D.tot)+'px';al.classList.toggle('edu-all',EV_VIEW[k]==='all');}
+  return D;
+}
+function evChartOpts(k,D,legend){
+  return{responsive:true,maintainAspectRatio:false,layout:{padding:{right:D.tot}},plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:EV_VIEW[k]==='all'?9:10},autoSkip:EV_VIEW[k]==='all',maxRotation:0}},y:{stacked:true,afterFit:sc=>{sc.width=D.lab;},grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'万'}}}};
+}
+function evLegend(k,datasets){
+  const el=document.getElementById(k+'-lgd');if(!el)return;
+  el.innerHTML=datasets.length>1?datasets.map(d=>`<span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${d.backgroundColor};margin-right:4px"></span>${String(d.label).replace(/</g,'&lt;')}</span>`).join(''):'';
+  el.style.display=datasets.length>1?'flex':'none';
+}
+window.addEventListener('resize',()=>{clearTimeout(window.__evRs);window.__evRs=setTimeout(()=>{Object.keys(EV_VIEW).forEach(k=>{if(EV_VIEW[k]==='all'){try{if(k==='house')bHouseChart();else bEvChart(k);}catch(e){}}});},150);});
 function bEvChart(k){
   const card=document.getElementById(k+'-chart-card');
   if(!card)return;
@@ -2127,9 +2188,8 @@ function bEvChart(k){
   if(!rows.length){card.style.display='none';if(chEV[k]){chEV[k].destroy();chEV[k]=null;}return;}
   card.style.display='block';
   const maxEv=rows.reduce((m,r)=>Math.max(m,r.ev),0);
-  const horizon=Math.min(70,Math.max(30,maxEv+2));
-  const famTbl=document.getElementById(k+'-fam-tbl');
-  if(famTbl)famTbl.innerHTML=familyAgeTableHTML(startYr,horizon);
+  const horizon=Math.max(30,maxEv+2,ppCfEndN(ha));
+  const D=evAlign(k,startYr,horizon);
   const byRow=rows.map(r=>Array.from({length:horizon},(_,i)=>(i>=r.sv&&i<=r.ev&&(i-r.sv)%r.fq===0)?r.am:0));
   const totals=Array.from({length:horizon},(_,i)=>byRow.reduce((s,arr)=>s+arr[i],0));
   const peakIdx=totals.reduce((mi,v,i,a)=>v>a[mi]?i:mi,0);
@@ -2140,7 +2200,8 @@ function bEvChart(k){
   if(chEV[k])chEV[k].destroy();
   const cv=document.getElementById(k+'-chart');
   if(!cv)return;
-  chEV[k]=new Chart(cv,{type:'bar',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:rows.length>1,position:'bottom',labels:{boxWidth:9,font:{size:11}}}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:10},maxTicksLimit:10}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'万'}}}}});
+  evLegend(k,datasets);
+  chEV[k]=new Chart(cv,{type:'bar',data:{labels,datasets},options:evChartOpts(k,D)});
 }
 
 /* ── 住居費（家賃・住宅ローン返済・繰り上げ返済）の年次推移グラフ ── */
@@ -2184,7 +2245,7 @@ function housingYearly(){
   }
   let feeAmt=0;if(buying&&buyYr!==null){dnAmt=Math.max(0,parseFloat(document.getElementById('h-dn')?.value)||0);const f=feeInfo();if(f.pr>0)feeAmt=Math.round(f.cash);}
   const oi=ownInfo();
-  return{buying,buyYr,effTerm,moAnnual,lumpYr,lumpAmt,dnAmt,rentY:oi.own?0:rentY,feeAmt,own:oi.own,ownY:oi.loanY,ownRem:oi.rem,ownUp:oi.upY,ownBal:oi.bal,ownMg:oi.mgY,ownTx:oi.txY,ownRate:oi.rate,ownPair:oi.pair,ownPairH:oi.pairH};
+  return{buying,buyYr,effTerm,moAnnual,lumpYr,lumpAmt,dnAmt,rentY:oi.own?0:rentY,feeAmt,own:oi.own,ownY:oi.loanY,ownRem:oi.rem,ownUp:oi.upY,ownBal:oi.bal,ownMg:oi.mgY,ownTx:oi.txY,ownRate:oi.rate,ownPair:oi.pair,ownPairH:oi.pairH,ownLumpYr:oi.lumpYr,ownLumpAmt:oi.lumpAmt};
 }
 function housingCostAt(i,hy){
   hy=hy||housingYearly();
@@ -2192,6 +2253,7 @@ function housingCostAt(i,hy){
   if(hy.buying){
     if(hy.buyYr!==null){
       if(i<hy.buyYr)c+=baseHouseAt(i,hy);
+      if(hy.ownLumpYr!==null&&i===hy.ownLumpYr&&i<hy.buyYr)c+=hy.ownLumpAmt;
       else if(hy.own)c+=hy.ownUp;
       if(i>=hy.buyYr&&i<hy.buyYr+hy.effTerm)c+=hy.moAnnual;
       if(hy.lumpYr!==null&&i===hy.lumpYr)c+=hy.lumpAmt;
@@ -2200,6 +2262,7 @@ function housingCostAt(i,hy){
     }
   }else{
     c+=baseHouseAt(i,hy);
+    if(hy.ownLumpYr!==null&&i===hy.ownLumpYr)c+=hy.ownLumpAmt;
   }
   return c;
 }
@@ -2217,9 +2280,8 @@ function bHouseChart_(){
   if(noRent||noBuy){card.style.display='none';if(chHouse){chHouse.destroy();chHouse=null;}return;}
   card.style.display='block';
 
-  const horizon=Math.max(30,buying?(buyYr+effTerm+2):30);
-  const famTbl=document.getElementById('house-fam-tbl');
-  if(famTbl)famTbl.innerHTML=familyAgeTableHTML(startYr,horizon);
+  const horizon=Math.max(30,buying?(buyYr+effTerm+2):30,ppCfEndN(ha));
+  const D=evAlign('house',startYr,horizon);
   const rentArr=Array.from({length:horizon},()=>0);
   const oLoanArr=Array.from({length:horizon},()=>0);
   const oUpArr=Array.from({length:horizon},()=>0);
@@ -2235,8 +2297,10 @@ function bHouseChart_(){
       oLoanArr[i]=ownLoanAt(i,hy);oUpArr[i]=hy.ownUp;
       if(i>=buyYr&&i<buyYr+effTerm)loanArr[i]=moAnnual;
       if(hy.lumpYr!==null&&i===hy.lumpYr)lumpArr[i]=hy.lumpAmt;
+      if(hy.ownLumpYr!==null&&i===hy.ownLumpYr&&i<buyYr)lumpArr[i]+=hy.ownLumpAmt;
     }else{
       rentArr[i]=rentY;oLoanArr[i]=ownLoanAt(i,hy);oUpArr[i]=hy.ownUp;
+      if(hy.ownLumpYr!==null&&i===hy.ownLumpYr)lumpArr[i]+=hy.ownLumpAmt;
     }
   }
   const totals=Array.from({length:horizon},(_,i)=>rentArr[i]+oLoanArr[i]+oUpArr[i]+loanArr[i]+lumpArr[i]+feeArr[i]+dnArr[i]);
@@ -2256,7 +2320,7 @@ function bHouseChart_(){
   if(chHouse)chHouse.destroy();
   const cv=document.getElementById('house-chart');
   if(!cv)return;
-  try{chHouse=new Chart(cv,{type:'bar',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:10},maxTicksLimit:10}},y:{stacked:true,grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:10},callback:v=>v+'万'}}}}});}catch(e){console.error('住宅グラフ描画エラー:',e);}
+  try{chHouse=new Chart(cv,{type:'bar',data:{labels,datasets},options:evChartOpts('house',D)});}catch(e){console.error('住宅グラフ描画エラー:',e);}
 }
 
 /* ── 生活費（自動算出のため個別入力は廃止。fmCは貯蓄タブ等で共用） ── */
@@ -2616,14 +2680,26 @@ function cPt(){const ha=hA();let g=0;for(let i=0;i<nrN('pt');i++){const sv=gv('p
 
 /* ── 学資保険 ── */
 /* 学資保険の入力欄は、収入タブを開くたびに作り直される。作り直す前の入力を覚えておいて戻す（reset=trueはデータ読み込み時） */
+const GS_MAX=8;
+function gsN(ci){return Math.min(GS_MAX,Math.max(3,(S.gsn&&S.gsn[ci])||3));}
+function gsKids(){return S.f.c.slice(0,cc);}
+function gsRowHTML(ci,n,N){return`<div class="gsi"><label id="lbl-gs-${ci}-${n}">受取${n}：${TU==='age'?'何歳':'何年後'}</label><input type="number" id="gs-yr-${ci}-${n}" placeholder="${n===1?15:n===2?18:22}" oninput="cGs()"><div class="yh" id="gs-h-${ci}-${n}"></div></div><div class="gsi"><label>受取${n}：金額（万円）</label><input type="number" id="gs-am-${ci}-${n}" placeholder="${n===3?100:50}" oninput="cGs()"></div>${n<N?'<div class="gsi"></div>':''}`;}
+function bGS0(){const bd=document.getElementById('gs-bd');const ks=gsKids();if(!ks.length){bd.innerHTML='<div style="font-size:17px;color:var(--muted)">家族構成タブでお子さんを登録してください</div>';return;}bd.innerHTML=ks.map((c,ci)=>{const N=gsN(ci);return`<div class="gsc"><div class="gsh"><div style="font-size:18px;font-weight:700">${c.name||CN[ci]}</div><div class="chp cgr" id="gs-t-${ci}">0万円</div></div><div class="gsb">${Array.from({length:N},(_,i)=>gsRowHTML(ci,i+1,N)).join('')}</div><div style="padding:6px 0 2px"><button type="button" class="btn-add ex-ad" id="gs-add-${ci}" onclick="gsAdd(${ci})"${N>=GS_MAX?' disabled':''}>${N>=GS_MAX?'これ以上は追加できません（最大'+GS_MAX+'件）':'＋ 受取を追加'}</button></div></div>`;}).join('');}
+function gsAdd(ci){
+  if(gsN(ci)>=GS_MAX)return;
+  if(!S.gsn)S.gsn={};
+  S.gsn[ci]=gsN(ci)+1;
+  bGS(false);
+  const n=gsN(ci);document.getElementById('gs-yr-'+ci+'-'+n)?.focus();
+  try{scheduleSave();}catch(e){}
+}
 function bGS(reset){
   const bd0=document.getElementById('gs-bd'),keep={};
   if(bd0&&!reset)bd0.querySelectorAll('input[id^="gs-"]').forEach(e=>{keep[e.id]=e.value;});
   bGS0();
   if(!reset){Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e&&keep[id]!=='')e.value=keep[id];});cGs();}
 }
-function bGS0(){const bd=document.getElementById('gs-bd');const ks=S.f.c.slice(0,Math.min(2,cc));if(!ks.length){bd.innerHTML='<div style="font-size:17px;color:var(--muted)">家族構成タブでお子さんを登録してください</div>';return;}bd.innerHTML=ks.map((c,ci)=>`<div class="gsc"><div class="gsh"><div style="font-size:18px;font-weight:700">${c.name||CN[ci]}</div><div class="chp cgr" id="gs-t-${ci}">0万円</div></div><div class="gsb">${[1,2,3].map(n=>`<div class="gsi"><label id="lbl-gs-${ci}-${n}">受取${n}：${TU==='age'?'何歳':'何年後'}</label><input type="number" id="gs-yr-${ci}-${n}" placeholder="${n===1?15:n===2?18:22}" oninput="cGs()"><div class="yh" id="gs-h-${ci}-${n}"></div></div><div class="gsi"><label>受取${n}：金額（万円）</label><input type="number" id="gs-am-${ci}-${n}" placeholder="${n===3?100:50}" oninput="cGs()"></div>${n<3?'<div class="gsi"></div>':''}`).join('')}</div></div>`).join('');}
-function cGs(){const ha=hA();let g=0;S.f.c.slice(0,Math.min(2,cc)).forEach((_,ci)=>{let t=0;[1,2,3].forEach(n=>{const yr=document.getElementById('gs-yr-'+ci+'-'+n)?.value;const am=parseFloat(document.getElementById('gs-am-'+ci+'-'+n)?.value)||0;const he=document.getElementById('gs-h-'+ci+'-'+n);if(he)he.textContent=ht(yr,ha);t+=am;});g+=t;const chip=document.getElementById('gs-t-'+ci);if(chip){chip.textContent=t.toLocaleString()+'万円';chip.className='chp '+(t>0?'cb2':'cgr');}});document.getElementById('gs-t').textContent=g.toLocaleString()+'万円';}
+function cGs(){const ha=hA();let g=0;gsKids().forEach((_,ci)=>{let t=0;for(let n=1;n<=gsN(ci);n++){const yr=document.getElementById('gs-yr-'+ci+'-'+n)?.value;const am=parseFloat(document.getElementById('gs-am-'+ci+'-'+n)?.value)||0;const he=document.getElementById('gs-h-'+ci+'-'+n);if(he)he.textContent=ht(yr,ha);t+=am;}g+=t;const chip=document.getElementById('gs-t-'+ci);if(chip){chip.textContent=t.toLocaleString()+'万円';chip.className='chp '+(t>0?'cb2':'cgr');}});document.getElementById('gs-t').textContent=g.toLocaleString()+'万円';}
 
 /* ── 解約返戻金 ── */
 function rowKY(i){return `<tr><td><input type="text" placeholder="●●生命・●●銀行" id="ky-nm-${i}"></td><td><input type="number" id="ky-yr-${i}" placeholder="10" oninput="cKy()"><div class="yh" id="ky-h-${i}"></div></td><td><input type="number" id="ky-am-${i}" placeholder="0" oninput="cKy()"></td><td><div class="chp cgr" id="ky-t-${i}">0万円</div></td></tr>`;}
@@ -3063,7 +3139,7 @@ function nhCalc(){
   const people=(mode==='couple'?['h','s']:['h']).map(X=>{
     const Y=X==='h'?'s':'h',SV=mode==='couple'?surv(Y):null,PIY=mode==='couple'?penInfo(Y):null;
     const gross=parseFloat(document.getElementById(X==='h'?'ih-g':'is-g')?.value)||0;
-    const emp=PJ.includes((S.f[X]||{}).job)&&gross>0;
+    const emp=PJK.includes((S.f[X]||{}).job)&&gross>0;
     const iEndLife=mode==='couple'?Math.min(N-1,90-age0[Y]):N-1,maxD=Math.min(N-1,30,iEndLife);
     const endOf=h=>h==='none'?-1:h==='kid'?Math.min(iEndLife,kidEnd-1):h==='loan'?Math.min(iEndLife,loanEnd-1):iEndLife;
     const rowAt=(d,h)=>{
@@ -3257,7 +3333,7 @@ function mhCalc(){
   const hosp=actualTotal+meals+bed+misc;
   /* 収入面：会社員・公務員などは傷病手当金（標準報酬日額の2/3・待期3日）。自営業は原則なし */
   const gross=(parseFloat(document.getElementById('ih-g')?.value)||0)*10000,net=(S.inc.hN||0)*10000;
-  const elig=PJ.includes((S.f.h||{}).job);
+  const elig=PJK.includes((S.f.h||{}).job);
   const rest=tot+home,monthlyNet=net/12;
   const lost=net/365*rest;
   const paidRaw=Math.max(0,rest-3),paid=Math.min(paidRaw,548),sick=elig&&gross>0?gross/12/30*(2/3)*paid:0;
@@ -3417,6 +3493,154 @@ function ppCfRead(data,mt,part){
   const infN='<div style="margin-top:10px;padding:8px 16px;border:1.5px solid #F0C98A;background:#FFF8EC;border-radius:10px;font-size:14.5px;line-height:1.7"><b style="color:#B8741A">物価上昇率についてのご注意</b><br>物価上昇率を設定すると、支出は毎年増えていきます。<b>収入や資産の増え方にも同じように物価の上昇を反映しないと、実際より赤字に見えやすくなります。</b>数字は、あくまで一つの前提としてご覧ください。</div>';
   return bx('黄色の棒は、その年の貯蓄額（左の目盛り）。<b>青い線＝金融資産の残高（右の目盛り）</b>です。<b>右肩上がりなら資産が増えている</b>、<b>0を下回ると資産が足りない</b>ことを表します。緑・紫の線は預貯金・投資資産の内訳、茶色の点線は物価上昇を考えた“実質の価値”です。')+hl.replace('margin-top:6px;padding-top:6px;border-top:1px dashed #b9d3ea;font-size:13.5px','margin-top:10px;padding:10px 16px;border:1.5px solid #b9d3ea;border-radius:10px;background:#fff;font-size:16px')+infN;
 }
+/* ══════════════════ 現状把握一覧（入力済みの内容を、項目ごとに一覧にする） ══════════════════ */
+function snapEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function snapN(v,d){const m=Math.pow(10,d===undefined?1:d);return(Math.round((v||0)*m)/m).toLocaleString('ja-JP');}
+function snapData(){
+  const ha=hA(),yr0=new Date().getFullYear(),sp=hasSp(),sa=sp?sA():null;
+  const g=id=>document.getElementById(id);
+  const hN=S.f.h.name||'本人',sN=S.f.s.name||spLbl();
+  /* ① 金融資産 */
+  const ALWAYS=['nisa','idc','zk','bk1','fnd','stk','bnd'];
+  const fin=[];
+  SVI.forEach(it=>{
+    const bl=parseFloat(g('sv-bl-'+it.k)?.value)||0,mo=fmC(g('sv-mo-'+it.k)?.value);
+    const b1=it.nb?0:fmC(g('sv-b1-'+it.k)?.value),b2=it.nb?0:fmC(g('sv-b2-'+it.k)?.value);
+    const fi=(g('sv-fi-'+it.k)?.value||'').trim(),pn=(g('sv-pn-'+it.k)?.value||'').trim(),md=g('sv-md-'+it.k)?.value||'';
+    const has=bl>0||mo>0||b1>0||b2>0||fi||pn;
+    if(!has&&!ALWAYS.includes(it.k))return;
+    const rtv=it.r?parseFloat(g('sv-rt-'+it.k)?.value):NaN;
+    const base=it.x||it.k;
+    const kind=svIsInv(it)?'投資':'預貯金';
+    const wd=base==='idc'?'60歳以降':(base==='zk'?'種類による':'いつでも');
+    fin.push({k:it.k,base,kind,label:it.l,memo:[fi,pn].filter(Boolean).join('／'),bl,md,mo,b1,b2,ann:Math.round((mo*12+b1+b2)/10000*10)/10,rt:isNaN(rtv)?null:rtv,wd,inv:svIsInv(it)});
+  });
+  const cash=fin.filter(x=>!x.inv).reduce((s,x)=>s+x.bl,0),inv=fin.filter(x=>x.inv).reduce((s,x)=>s+x.bl,0);
+  const idc=fin.filter(x=>x.base==='idc').reduce((s,x)=>s+x.bl,0),nisa=fin.filter(x=>x.base==='nisa').reduce((s,x)=>s+x.bl,0);
+  const annTot=Math.round(fin.reduce((s,x)=>s+x.ann,0)*10)/10;
+  /* ② 保険 */
+  const INS=insEval();
+  const ins=INS.filter(x=>x.name||x.annual>0||x.death>0||x.hos>0||x.mat>0).map(x=>{
+    const base=insAgeBase(x.isd);
+    const end=(idx)=>idx===null?'一生涯':(idx<=0?'終了済み':(base+idx)+'歳（'+(yr0+idx)+'年）');
+    const save=x.T.v==='endow'||x.mat>0;const whole=x.T.v==='life'&&x.covIdx===null;
+    return{isd:x.isd,whole,tv:x.T.v,name:x.name||x.T.l,type:x.T.l,holder:insIsdLabel(x.own),insured:insIsdLabel(x.isd),pm:x.pm,pf:x.pf,annual:x.annual,death:x.death,hos:x.hos,mat:x.mat,cov:end(x.covIdx),pay:x.annual>0?end(x.payIdx):'払込なし',save};
+  });
+  const insAnnual=Math.round(ins.reduce((s,x)=>s+x.annual,0)*10)/10;
+  /* ③ 将来受け取るお金 */
+  const fut=[];
+  const age=i=>ha+i;
+  const when=(a,b)=>b===undefined||b===null||b===a?(age(a)+'歳（'+(yr0+a)+'年）'):(age(a)+'〜'+age(b)+'歳（'+(yr0+a)+'〜'+(yr0+b)+'年）');
+  ['h','s'].forEach(X=>{
+    if(X==='s'&&!sp)return;
+    const nm=X==='h'?hN:sN,off=X==='h'?0:(ha-sa);   /* 配偶者の年齢→本人の年齢への換算 */
+    const R=rtInfo(X);
+    if(R.g>0){
+      const ri=R.ra+off-ha;
+      if(R.L>0)fut.push({i:ri,t:when(ri),what:'退職金（一括）',who:nm,amt:'手取り 約'+snapN(R.lumpNet,0)+'万円',how:R.tp==='gross'?'額面'+snapN(R.L,0)+'万円（退職所得控除後の概算）':'手取りで入力'});
+      if(R.P>0){const si=R.ps+off-ha;fut.push({i:si,t:when(si,si+R.pn-1),what:'退職金（年金・分割で受取）',who:nm,amt:snapN(R.penAnn,1)+'万円/年',how:R.pn+'年間'});}
+    }
+    const P=penInfo(X);
+    if(P&&P.tot>0){const si=P.start+off-ha;fut.push({i:si,t:age(si)+'歳〜（'+(yr0+si)+'年〜）',what:'老齢年金',who:nm,amt:snapN(P.tot,1)+'万円/年',how:(P.hasOv?'ねんきん定期便などの見込み額':'自動計算（概算）')+(P.job==='company'||P.job==='public'?'':'・国民年金のみ')});}
+  });
+  for(let j=0;j<nrN('pt');j++){
+    const am=parseFloat(g('pt-am-'+j)?.value)||0;if(am<=0)continue;
+    const sv=gv('pt-s-'+j,NaN),ev=gv('pt-e-'+j,NaN),fq=parseFloat(g('pt-f-'+j)?.value)||1;if(isNaN(sv))continue;
+    const kd=g('pt-kd-'+j)?.value==='co'?'企業年金・退職金の分割':'個人年金';
+    fut.push({i:sv,t:when(sv,isNaN(ev)?sv:ev),what:(g('pt-nm-'+j)?.value||'').trim()||kd,who:'',amt:snapN(am,1)+'万円'+(fq>1?'/'+fq+'年ごと':'/年'),how:kd});
+  }
+  for(let j=0;j<nrN('ky');j++){
+    const am=parseFloat(g('ky-am-'+j)?.value)||0;if(am<=0)continue;const yi=gv('ky-yr-'+j,NaN);if(isNaN(yi))continue;
+    fut.push({i:Math.round(yi),t:when(Math.round(yi)),what:(g('ky-nm-'+j)?.value||'').trim()||'給付金・一時金',who:'',amt:snapN(am,1)+'万円',how:'一時金'});
+  }
+  S.f.c.slice(0,cc).forEach((c,ci)=>{for(let n=1;n<=gsN(ci);n++){
+    const am=parseFloat(g('gs-am-'+ci+'-'+n)?.value)||0;if(am<=0)continue;const yi=gv('gs-yr-'+ci+'-'+n,NaN);if(isNaN(yi))continue;
+    fut.push({i:Math.round(yi),t:when(Math.round(yi)),what:'学資保険の受取（'+(c.name||CN[ci])+'）',who:'',amt:snapN(am,1)+'万円',how:'一時金'});
+  }});
+  for(let j=0;j<nrN('oi');j++){
+    const am=parseFloat(g('oi-am-'+j)?.value)||0;if(am<=0)continue;
+    const sv=gv('oi-s-'+j,NaN),ev=gv('oi-e-'+j,NaN),fq=parseFloat(g('oi-f-'+j)?.value)||1;if(isNaN(sv))continue;
+    const one=isNaN(ev)||ev===sv;
+    fut.push({i:sv,t:when(sv,one?sv:ev),what:(g('oi-nm-'+j)?.value||'').trim()||'その他の収入',who:'',amt:snapN(am,1)+'万円'+(one?'':(fq>1?'/'+fq+'年ごと':'/年')),how:one?'一時金':'継続的な収入'});
+  }
+  INS.forEach(x=>{if(x.mat>0&&x.covIdx!==null&&x.covIdx>=0)fut.push({i:x.covIdx+(insAgeBase(x.isd)-ha),t:when(x.covIdx+(insAgeBase(x.isd)-ha)),what:'満期保険金（'+(x.name||x.T.l)+'）',who:insIsdLabel(x.isd),amt:snapN(x.mat,1)+'万円',how:'保険の満期'});});
+  fut.sort((a,b)=>a.i-b.i);
+  /* ④ 負債（住宅ローン） */
+  const o=ownInfo(),hy=housingYearly(),debts=[];
+  if(o.own&&o.bal>0){
+    debts.push({name:'住宅ローン（現在のお住まい）'+(o.pair?'・ペアローン':''),bal:o.bal,rate:o.rate,rem:o.remOrig,annual:o.loanY,end:o.remOrig>0?(yr0+o.remOrig)+'年（本人'+(ha+o.remOrig)+'歳）':'－',total:Math.round(o.loanY*o.remOrig),share:o.pair?('本人'+Math.round((o.pairH===null?.5:o.pairH)*100)+'%／'+sN+Math.round(100-(o.pairH===null?.5:o.pairH)*100)+'%'):'－',pre:o.lumpYr!==null?((ha+o.lumpYr)+'歳時に'+snapN(o.lumpAmt,0)+'万円（完済が'+(o.pe?o.pe.yrs:0)+'年早まる見込み）'):'予定なし'});
+  }
+  /* ⑤ 確認したい点 */
+  const chk=[];
+  const nm0=fin.find(x=>x.base==='nisa');
+  if(!fin.some(x=>x.base==='nisa'&&(x.bl>0||x.mo>0||x.b1>0)))chk.push('NISAの残高・積立がありません（0円）。税制優遇の口座を使えていない状態です。');
+  let d0=null,sl=null;try{sl=bYD();d0=sl[0];}catch(e){}
+  if(d0&&d0.liv>0){const yrs=cash/d0.liv;chk.push('預貯金は、基本生活費の約'+(Math.round(yrs*10)/10)+'年分（約'+Math.round(yrs*12)+'か月分）です。'+(yrs<0.5?'生活防衛資金の目安（6か月分）に届いていません。':'生活防衛資金の目安（6か月分）は確保できています。'));}
+  if(inv>0&&idc>0&&idc/inv>=0.3)chk.push('投資資産のうち約'+Math.round(idc/inv*100)+'%（'+snapN(idc,0)+'万円）がiDeCoで、60歳まで引き出せません。');
+  if(o.own&&o.bal>0&&o.loanY>0){
+    const ra=retAgeH(),m=Math.max(0,(ra-ha))*12;let b=o.bal*10000;const r=o.rate/100/12,mo=o.loanY*10000/12;
+    for(let q=0;q<m&&b>0;q++){b=b*(1+r)-mo;if(o.lumpYr!==null&&q+1===o.lumpYr*12)b-=o.lumpAmt*10000;}
+    b=Math.max(0,b)/10000;if(b>=10)chk.push('退職時（本人'+ra+'歳）に、住宅ローンが約'+snapN(b,0)+'万円残る見込みです。');else chk.push('住宅ローンは、退職時（本人'+ra+'歳）までに完済の見込みです。');
+  }
+  if(sl){const ri=Math.max(0,Math.min(sl.length-1,70-ha));const d=sl[ri];if(d&&d.inc>0&&d.br&&d.br.pen>0)chk.push('本人70歳の年の収入のうち、公的年金は約'+Math.round(d.br.pen/d.inc*100)+'%です（残りは個人年金・賃貸などの収入'+(d.br.inv>0?'・運用益':'')+'）。');}
+  if(fin.some(x=>x.base==='idc'&&x.bl>0)&&false)chk.push('');
+  return{ha,hN,sN,fin,cash,inv,idc,nisa,annTot,ins,insAnnual,fut,debts,chk,debtTot:debts.reduce((s,x)=>s+x.bal,0),liv:d0?d0.liv:0};
+}
+/* mode：'app'＝画面、'pdf'＝提案書（文字を小さめに） */
+function snapHTML(mode,part){
+  const D=snapData(),pdf=mode==='pdf';
+  const fz=pdf?'11.5px':'13.5px',pd=pdf?'1.6px 6px':'6px 10px',bd=pdf?'#e0ded6':'var(--border)';
+  const th=(t,l)=>`<th style="padding:${pd};background:${pdf?'#f4f4f1':'rgba(128,128,128,.08)'};border-bottom:1px solid ${bd};font-size:${pdf?'11px':'12.5px'};font-weight:600;color:${pdf?'#555':'var(--muted)'};text-align:${l?'left':'right'};white-space:nowrap">${t}</th>`;
+  const td=(t,l,st)=>`<td style="padding:${pd};border-bottom:1px solid ${bd};text-align:${l?'left':'right'};${pdf?'':'white-space:nowrap;'}${st||''}">${t}</td>`;
+  const tbl=(head,rows)=>`<div style="${pdf?'':'overflow-x:auto;'}border:1px solid ${bd};border-radius:8px;background:${pdf?'#fff':'var(--card)'}"><table style="border-collapse:collapse;width:100%;font-size:${fz};${pdf?'table-layout:auto':'min-width:760px'}"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const h2=(n,t,note)=>`<div style="display:flex;align-items:center;gap:8px;margin:${pdf?'8px':'18px'} 0 3px;font-size:${pdf?'14px':'16px'};font-weight:700"><span style="background:#1a6eb5;color:#fff;border-radius:6px;padding:0 8px;font-size:${pdf?'12px':'13px'}">${n}</span>${t}</div>${note?`<div style="font-size:${pdf?'11px':'12.5px'};color:${pdf?'#777':'var(--muted)'};margin:0 0 4px">${note}</div>`:''}`;
+  const red='color:#c0392b;font-weight:700;',mu='color:#aaa;';
+  const man=v=>v>0?snapN(v,1)+'万円':'－';
+  const yen=v=>v>0?snapN(v,0)+'円':'－';
+  const kpi=(v,l,c)=>`<div style="flex:1;min-width:${pdf?'120px':'180px'};border:1px solid ${bd};border-radius:8px;padding:${pdf?'4px 10px':'8px 14px'};background:${pdf?'#fff':'var(--card)'}"><div style="font-size:${pdf?'16px':'21px'};font-weight:700;font-family:var(--mono,monospace);${c||''}">${v}</div><div style="font-size:${pdf?'10.5px':'12px'};color:${pdf?'#777':'var(--muted)'}">${l}</div></div>`;
+  const net=D.cash+D.inv-D.debtTot;
+  const out=[];
+  if(!part||part===1){
+    out.push(`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">${kpi(snapN(D.cash+D.inv,0)+'万円','金融資産の合計（預貯金＋投資）','color:#3B7A1E')}${kpi(snapN(D.debtTot,0)+'万円','負債（住宅ローン残高）',D.debtTot>0?'color:#c0392b':'')}${kpi((net<0?'▲':'')+snapN(Math.abs(net),0)+'万円','金融資産 − 負債')}${kpi(snapN(D.annTot,1)+'万円/年','いまの積立の合計（毎年）')}</div>`);
+    const fr=D.fin.map(x=>{const z=x.bl<=0;return `<tr>${td(x.kind,true)}${td(snapEsc(x.label)+(x.memo?`<${pdf?'span':'div'} style="font-size:${pdf?'10px':'11.5px'};color:#888">${pdf?'　':''}${snapEsc(x.memo)}</${pdf?'span':'div'}>`:''),true)}${td(z?'0万円':snapN(x.bl,0)+'万円',false,z&&(x.base==='nisa'||x.base==='idc')?red:(z?mu:''))}${td(x.md||(x.ann>0?'積立':'－'),false,x.md||x.ann>0?'':mu)}${td(yen(x.mo),false,x.mo>0?'':mu)}${td(x.b1>0||x.b2>0?yen(x.b1)+(x.b2>0?' / '+yen(x.b2):''):'－',false,x.b1>0||x.b2>0?'':mu)}${td(x.ann>0?snapN(x.ann,1)+'万円':'－',false,x.ann>0?'':mu)}${td(x.rt===null?'－':x.rt+'%',false,x.rt===null?mu:'')}${td(x.wd,true)}</tr>`;}).join('');
+    const sub=(lb,v,extra)=>`<tr style="background:${pdf?'#eef4fa':'rgba(26,110,181,.07)'};font-weight:700">${td(lb,true).replace('<td ','<td colspan="2" ')}${td(snapN(v,0)+'万円')}<td colspan="6" style="padding:${pd};border-bottom:1px solid ${bd};text-align:left;font-weight:500;font-size:${pdf?'11px':'12.5px'};color:${pdf?'#555':'var(--muted)'}">${extra||''}</td></tr>`;
+    const lv=D.liv>0?`生活費（年${snapN(D.liv,0)}万円）の約${Math.round(D.cash/D.liv*10)/10}年分`:'';
+    out.push(h2('1','金融資産（現在の残高と、積立のしかた）','「収入＞貯蓄・投資」の入力内容を1行ずつ並べています。0円の主な項目も表示します（赤字＝税制優遇の口座で残高0）。')+tbl(th('区分',1)+th('項目',1)+th('現在の残高')+th('積立方法')+th('毎月')+th('ボーナス時')+th('年間の積立額')+th('想定利回り')+th('引き出せる時期',1),fr+sub('預貯金 計',D.cash,lv)+sub('投資 計',D.inv,`うちNISA ${snapN(D.nisa,0)}万円／うち60歳まで引き出せない（iDeCo）${snapN(D.idc,0)}万円`)+`<tr style="font-weight:700;border-top:2px solid #1a6eb5">${td('金融資産 合計',true).replace('<td ','<td colspan="2" ')}${td(snapN(D.cash+D.inv,0)+'万円')}<td colspan="2"></td>${td('')}${td(snapN(D.annTot,1)+'万円')}<td colspan="2"></td></tr>`));
+    const dr=D.debts.map(x=>`<tr>${td(snapEsc(x.name),true)}${td(snapN(x.bal,0)+'万円')}${td(x.rate>0?x.rate+'%':'－')}${td(x.rem>0?x.rem+'年':'－')}${td(snapN(x.annual,1)+'万円')}${td(x.end)}${td('約'+snapN(x.total,0)+'万円')}${td(x.share,true)}${td(x.pre,true)}</tr>`).join('');
+    out.push(h2('2','負債（住宅ローン）')+(dr?tbl(th('項目',1)+th('ローン残高')+th('金利')+th('残り期間')+th('年間返済')+th('完済予定')+th('残りの返済総額')+th('名義の持分',1)+th('繰り上げ返済',1),dr):`<div style="font-size:${fz};color:${pdf?'#777':'var(--muted)'};padding:4px 2px">入力されている負債はありません（「支出＞住宅」の持ち家のローン欄が空欄です）。</div>`));
+  }
+  const chkLine=null;
+  const chkHTML=D.chk.length?(`<div style="margin-top:${pdf?'8px':'18px'};background:${pdf?'#FFF8EC':'#fff8ec'};border:1.5px solid #F0C98A;border-radius:10px;padding:${pdf?'6px 12px':'10px 14px'};font-size:${pdf?'12px':'13.5px'};line-height:1.6;color:#333"><b>FPの確認ポイント（入力内容から自動で出しています）</b>${D.chk.map(t=>`<div>・${snapEsc(t)}</div>`).join('')}<div style="font-size:${pdf?'10.5px':'12px'};color:#8a6a20;margin-top:2px">※断定ではなく、お客様と一緒に確認したい点です。</div></div>`):'';
+  if(part===1)out.push(chkHTML);
+  if(!part||part===2||part===23){
+    const ord=v=>v==='h'?0:v==='s'?1:/^c\d+$/.test(v)?2+parseInt(v.slice(1),10):99;
+    const grp={};D.ins.forEach(x=>{(grp[x.isd]=grp[x.isd]||[]).push(x);});
+    const ir=Object.keys(grp).sort((a,b)=>ord(a)-ord(b)).map(k=>{
+      const L=grp[k],sub=Math.round(L.reduce((t,x)=>t+x.annual,0)*10)/10;
+      const head=`<tr style="background:${pdf?'#eef4fa':'rgba(26,110,181,.07)'}"><td colspan="9" style="padding:${pd};border-bottom:1px solid ${bd};text-align:left;font-weight:700">${snapEsc(L[0].insured)}さんの保険（${L.length}件）<span style="font-weight:500;color:${pdf?'#555':'var(--muted)'};margin-left:12px">保険料 合計 ${snapN(sub,1)}万円/年（月あたり約${snapN(sub/12,1)}万円）</span></td></tr>`;
+      return head+L.map(x=>`<tr>${td(snapEsc(x.name),true)}${td(snapEsc(x.type.replace(/（.*）/,'')),true)}${td(x.holder===x.insured?'本人':snapEsc(x.holder),true,x.holder===x.insured?mu:'')}${td(x.annual>0?(x.pf==='m'?yen(x.pm)+'/月':yen(x.pm)+'/年'):'－',false,x.annual>0?'':mu)}${td(x.annual>0?snapN(x.annual,1)+'万円':'－',false,x.annual>0?'':mu)}${td(x.death>0?snapN(x.death,0)+'万円':'－',false,x.death>0?'':mu)}${td(x.cov)}${td(x.pay)}${td(x.save?'あり'+(x.mat>0?'（満期'+snapN(x.mat,0)+'万円）':''):(x.whole?'終身（解約返戻金あり）':(x.tv==='other'?'－':'掛け捨て')),true,x.save||x.whole||x.tv==='other'?'':mu)}</tr>`).join('');
+    }).join('');
+    out.push(h2('3','保険（契約ごとの現状）','「支出＞保険料」の入力内容を、被保険者ごと（世帯主→配偶者→お子さま）にまとめています。契約者は、被保険者と別の人のときだけ名前を表示します。保障・払込の終わりは被保険者の年齢です。')+(ir?tbl(th('契約名',1)+th('種類',1)+th('契約者',1)+th('保険料')+th('年間')+th('死亡保障')+th('保障の終わり')+th('払込の終わり')+th('貯蓄性',1),ir+`<tr style="font-weight:700;border-top:2px solid #1a6eb5">${td('保険料 合計（今年）',true).replace('<td ','<td colspan="4" ')}${td(snapN(D.insAnnual,1)+'万円')}<td colspan="4"></td></tr>`):`<div style="font-size:${fz};color:${pdf?'#777':'var(--muted)'};padding:4px 2px">保険の入力はまだありません。</div>`));
+  }
+  if(!part||part===3||part===23){
+    const fr2=D.fut.map(x=>`<tr>${td(x.t,true)}${td(snapEsc(x.what),true)}${td(snapEsc(x.who||'－'),true,x.who?'':mu)}${td(x.amt)}${td(snapEsc(x.how),true)}</tr>`).join('');
+    out.push(h2('4','将来受け取るお金（いつ・いくら）','退職金・年金・個人年金・学資・満期金・相続・その他の収入を、時期の早い順に並べています。時期は本人の年齢で表示します。')+(fr2?tbl(th('時期（本人の年齢）',1)+th('内容',1)+th('受取の人',1)+th('金額')+th('受け取り方',1),fr2):`<div style="font-size:${fz};color:${pdf?'#777':'var(--muted)'};padding:4px 2px">将来の受取の入力はまだありません。</div>`));
+  }
+  if(!part)out.push(chkHTML);
+  return out.join('');
+}
+function snapRender(){const el=document.getElementById('cf-snap');if(!el)return;try{el.innerHTML=snapHTML('app');}catch(e){console.error('現状把握一覧エラー:',e);el.innerHTML='';}}
+function ppSnap(hName,sName){
+  let D;try{D=snapData();}catch(e){console.error(e);return'';}
+  const foot=`<div class="page-footer"><span>ライフプランレポート</span><span>${ftNm(hName,sName)}</span></div>`;
+  const pg=(t,body)=>`<div class="report-page pp-snap"><div class="page-header"><div class="page-title">P｜${t}</div><div class="page-num"></div></div>${body}${foot}</div>`;
+  const together=D.ins.length+D.fut.length<=22;
+  let out=pg('現状把握（金融資産・負債）',snapHTML('pdf',1));
+  if(together)out+=pg('現状把握（保険・将来受け取るお金）',snapHTML('pdf',23));
+  else out+=pg('現状把握（保険）',snapHTML('pdf',2))+pg('現状把握（将来受け取るお金）',snapHTML('pdf',3));
+  return out;
+}
+
 /* キャッシュフロー表（現状）：グラフの次のページに置く。15年ずつ、2ページで30年分 */
 function ppCfNow(hName,sName){
   let data;try{data=bYD();}catch(e){return'';}
@@ -3433,8 +3657,8 @@ function ppCfNow(hName,sName){
   for(let a=0;a<endN;a+=per){
     const idx=[];for(let i=a;i<Math.min(a+per,endN);i++)idx.push(i);
     const W=Math.floor((1011-150)/per);
-    const td=(i,v,st)=>`<td style="text-align:right;padding:2.5px 5px;border-bottom:1px solid #e6e5df;${ret(i)?'background:#F1F7EA;':''}${st||''}">${v}</td>`;
-    const th=(t,st)=>`<th style="text-align:left;padding:2.5px 6px;font-weight:600;color:#444;background:#f4f4f1;border-bottom:1px solid #e6e5df;white-space:nowrap;${st||''}">${t}</th>`;
+    const td=(i,v,st)=>`<td style="text-align:right;line-height:1.2;padding:0.6px 5px;border-bottom:1px solid #e6e5df;${ret(i)?'background:#F1F7EA;':''}${st||''}">${v}</td>`;
+    const th=(t,st)=>`<th style="text-align:left;line-height:1.2;padding:0.6px 6px;font-weight:600;color:#444;background:#f4f4f1;border-bottom:1px solid #e6e5df;white-space:nowrap;${st||''}">${t}</th>`;
     const row=(lab,fn,st,lst)=>`<tr${st?` style="${st}"`:''}>${th(lab,lst)}${idx.map(i=>fn(i)).join('')}</tr>`;
     const sep=`<tr><td colspan="${idx.length+1}" style="height:3px;background:#1a6eb5;padding:0"></td></tr>`;
     const R=[];
@@ -3444,8 +3668,10 @@ function ppCfNow(hName,sName){
     S.f.c.slice(0,cc).forEach((c,ci)=>{const a0=cA(c.dob);R.push(row(ppEsc(c.name||CN[ci]),i=>{const v=(a0===null?0:a0)+i;return td(i,v<0?'－':v+'歳');}));});
     R.push(sep);
     R.push(row('可処分所得',i=>td(i,f(sl[i].inc)),'font-weight:700'));
+    incBrKeys(idx.map(i=>sl[i])).forEach(([k,lb])=>R.push(row('　うち'+lb,i=>{const v=sl[i].br?sl[i].br[k]:0;return td(i,Math.abs(v)>=0.5?f(v):'－',Math.abs(v)>=0.5?'color:#555;':'color:#aaa;');},'font-size:0.88em;')));
     if(mat)R.push(row('　うち満期保険金',i=>td(i,sl[i].mat>0?'+'+f(sl[i].mat):'－',sl[i].mat>0?'color:#3B7A1E;':'color:#aaa;')));
     R.push(row('ライフイベント',i=>td(i,f(sl[i].ev))));
+    evBrKeys(idx.map(i=>sl[i])).forEach(([k,lb])=>R.push(row('　うち'+lb,i=>{const v=sl[i].eb?sl[i].eb[k]:0;return td(i,Math.abs(v)>=0.5?f(v):'－',Math.abs(v)>=0.5?'color:#555;':'color:#aaa;');},'font-size:0.88em;')));
     R.push(row('貯蓄額（－は取り崩し）',i=>td(i,f(sl[i].sav),col(sl[i].sav))));
     if(nm){
       if(gzS)R.push(row('　うち使途不明金から',i=>td(i,sl[i].gzS>0?'+'+f(sl[i].gzS):'－',sl[i].gzS>0?'color:#3B7A1E;':'color:#aaa;')));
@@ -3460,7 +3686,7 @@ function ppCfNow(hName,sName){
     R.push(row('金融資産残高（合計）',i=>td(i,f(sp.tot[i]),'font-size:12px;font-weight:700;'+(sp.tot[i]<0?'color:#C0392B;':'color:#1a6eb5;')),'background:#FFF8E8'));
     pages.push(`<div class="report-page"><div class="page-header"><div class="page-title">P｜キャッシュフロー表（現状）${startYr+idx[0]}〜${startYr+idx[idx.length-1]}年</div><div class="page-num"></div></div>
     <div style="font-size:15px;line-height:1.6;color:#444;margin-bottom:8px">前のページのグラフを、数字で確かめる表です。（単位：万円／緑の列は退職後／赤い数字はマイナス）<br><b>見方：</b>「可処分所得」を、ライフイベント・貯蓄・生活費・保険料・使途不明金に使い、<b>貯蓄した分だけ、金融資産残高が増えていきます。</b></div>
-    <table style="width:${Math.round(170+idx.length*(841/15))}px;max-width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed"><colgroup><col style="width:170px"></colgroup><tbody>${R.join('')}</tbody></table>
+    <table style="width:${Math.round(170+idx.length*(841/15))}px;max-width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed"><colgroup><col style="width:170px"></colgroup><tbody>${R.join('')}</tbody></table>
     <div style="font-size:12.5px;color:#8a8a85;line-height:1.5;margin-top:8px">預貯金＝現金・預金、投資資産＝「収入＞貯蓄・投資」に入力したNISA・iDeCo・投資信託などの残高です。金融資産残高は、その合計の予想です${uOn?'（運用の利回りを反映）':'（運用益は見込まない保守的な計算）'}。数字は将来を保証するものではありません。${uOn?'<br>運用あり：貯蓄額には運用益を含みます（その年の年初の残高×利回り。銀行・財形などの利息も含み、取り崩しで残高が減った年は運用益も小さくなります）。':''}</div>
     ${cfAdjNote()}
     ${foot}</div>`);
@@ -3494,9 +3720,11 @@ function ppCfAfter(foot){
     S.f.c.slice(0,cc).forEach((c,ci)=>{const a0=cA(c.dob);R.push(row(ppEsc(c.name||CN[ci]),i=>{const v=(a0===null?0:a0)+i;return td(i,v<0?'－':v+'歳');}));});
     R.push(sep);
     R.push(row('可処分所得',i=>td(i,f(sl[i].inc+tsBy[i]+dI[i])),'font-weight:700'));
+    incBrKeys(idx.map(i=>sl[i])).forEach(([k,lb])=>R.push(row('　うち'+lb,i=>{const v=sl[i].br?sl[i].br[k]:0;return td(i,Math.abs(v)>=0.5?f(v):'－',Math.abs(v)>=0.5?'color:#555;':'color:#aaa;');},'font-size:0.88em;')));
     if(mat)R.push(row('　うち満期保険金',i=>{const [t,c]=plus(sl[i].mat,'color:#3B7A1E;');return td(i,t,c);}));
     if(tsOn)R.push(row('　うち【対策】見直し',i=>{const [t,c]=plus(tsBy[i]);return td(i,t,c);}));
     R.push(row('ライフイベント',i=>td(i,f(sl[i].ev))));
+    evBrKeys(idx.map(i=>sl[i])).forEach(([k,lb])=>R.push(row('　うち'+lb,i=>{const v=sl[i].eb?sl[i].eb[k]:0;return td(i,Math.abs(v)>=0.5?f(v):'－',Math.abs(v)>=0.5?'color:#555;':'color:#aaa;');},'font-size:0.88em;')));
     R.push(row('貯蓄額（－は取り崩し）',i=>{const v=sl[i].sav+tsBy[i]+gzB[i]+dI[i];return td(i,f(v),col(v));}));
     if(nm){
       if(gzS)R.push(row('　うち使途不明金から',i=>{const [t,c]=plus(sl[i].gzS,'color:#3B7A1E;');return td(i,t,c);}));
@@ -3528,7 +3756,7 @@ function ppCfAfter(foot){
     pgs.push(`<div class="report-page pp-cfa"><div class="page-header"><div class="page-title">P｜対策後のキャッシュフロー表${yr}</div><div class="page-num"></div></div>
     ${first?`    <div style="font-size:14px;line-height:1.4;color:#444;margin-bottom:4px">対策に取り組むと、これからのお金の流れがこう変わります。（単位：万円／1年ごと／緑の列は退職後）</div>
     <div style="display:flex;gap:10px;margin-bottom:5px">${cards.join('')}</div>`:''}
-    <table style="width:${Math.round(170+idx.length*(841/15))}px;max-width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed"><colgroup><col style="width:170px"></colgroup><tbody>${buildRows(idx).join('')}</tbody></table>
+    <table style="width:${Math.round(170+idx.length*(841/15))}px;max-width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed"><colgroup><col style="width:170px"></colgroup><tbody>${buildRows(idx).join('')}</tbody></table>
     ${last?`    <div style="margin-top:8px"><div style="font-size:14px;font-weight:700;color:#444;margin-bottom:2px">金融資産残高の見通し（万円）</div>${ppLineSvg(b1,b2,ha,startYr,(T.tsRt||[]).some(v=>v>0.05)?(T.gzp&&T.gzp.on?72:88):(T.gzp&&T.gzp.on?72:0),endN)}</div>
     <div style="font-size:11.5px;color:#8a8a85;line-height:1.5;margin-top:4px">預貯金＝現金・預金、投資資産＝「収入＞貯蓄・投資」に入力したNISA・iDeCo・投資信託などの残高です。金融資産残高は、その合計の予想です（運用の利回りや物価上昇の設定を反映）。数字は将来を保証するものではありません。${uOn?'<br>運用あり：貯蓄額には運用益を含みます（その年の年初の残高×利回り。銀行・財形などの利息も含み、取り崩しで残高が減った年は運用益も小さくなります）。また、対策で取り崩しが減ると、残った資産の運用益も増えます。この増えた運用益も対策後の可処分所得・貯蓄額に含めているため、現状との残高の差にはこの効果も含まれます。':''}</div>`:''}
     ${cfAdjNote()}
@@ -3538,14 +3766,14 @@ function ppCfAfter(foot){
 }
 
 /* ══════════════════ CF計算 ══════════════════ */
-function calcExtraIncome(i){
-  let extra=0;
-  S.f.c.slice(0,cc).forEach((c,ci)=>{const age=(cA(c.dob)||0)+i;if(age>=0&&age<=18){const isT=allowRank(ci,i)>=3;extra+=(age<3?1.5:isT?3:1)*12;}});
-  extra+=lcAt(i);
-  for(let j=0;j<nrN('pt');j++){const sv=gv('pt-s-'+j,999);const ev=gv('pt-e-'+j,999);const fq=parseFloat(document.getElementById('pt-f-'+j)?.value)||1;const am=parseFloat(document.getElementById('pt-am-'+j)?.value)||0;if(i>=sv&&i<=ev&&(i-sv)%fq===0)extra+=am;}
-  S.f.c.slice(0,Math.min(2,cc)).forEach((_,ci)=>{[1,2,3].forEach(n=>{const yr=gv('gs-yr-'+ci+'-'+n,999);const am=parseFloat(document.getElementById('gs-am-'+ci+'-'+n)?.value)||0;if(Math.round(yr)===i&&am>0)extra+=am;});});
-  for(let j=0;j<nrN('ky');j++){const yr=gv('ky-yr-'+j,999);const am=parseFloat(document.getElementById('ky-am-'+j)?.value)||0;if(Math.round(yr)===i&&am>0)extra+=am;}
-  for(let j=0;j<nrN('oi');j++){const sv=gv('oi-s-'+j,999);const ev=gv('oi-e-'+j,999);const fq=parseFloat(document.getElementById('oi-f-'+j)?.value)||1;const am=parseFloat(document.getElementById('oi-am-'+j)?.value)||0;if(i>=sv&&i<=ev&&(i-sv)%fq===0)extra+=am;}
+function calcExtraIncome(i,P){
+  let extra=0;P=P||{};const ad=(k,v)=>{P[k]=(P[k]||0)+v;};
+  S.f.c.slice(0,cc).forEach((c,ci)=>{const age=(cA(c.dob)||0)+i;if(age>=0&&age<=18){const isT=allowRank(ci,i)>=3;{const v=(age<3?1.5:isT?3:1)*12;extra+=v;ad('chi',v);}}});
+  {const v=lcAt(i);extra+=v;ad('lc',v);}
+  for(let j=0;j<nrN('pt');j++){const sv=gv('pt-s-'+j,999);const ev=gv('pt-e-'+j,999);const fq=parseFloat(document.getElementById('pt-f-'+j)?.value)||1;const am=parseFloat(document.getElementById('pt-am-'+j)?.value)||0;if(i>=sv&&i<=ev&&(i-sv)%fq===0){extra+=am;ad('pt',am);}}
+  S.f.c.slice(0,cc).forEach((_,ci)=>{Array.from({length:gsN(ci)},(_,q)=>q+1).forEach(n=>{const yr=gv('gs-yr-'+ci+'-'+n,999);const am=parseFloat(document.getElementById('gs-am-'+ci+'-'+n)?.value)||0;if(Math.round(yr)===i&&am>0){extra+=am;ad('oth',am);}});});
+  for(let j=0;j<nrN('ky');j++){const yr=gv('ky-yr-'+j,999);const am=parseFloat(document.getElementById('ky-am-'+j)?.value)||0;if(Math.round(yr)===i&&am>0){extra+=am;ad('oth',am);}}
+  for(let j=0;j<nrN('oi');j++){const sv=gv('oi-s-'+j,999);const ev=gv('oi-e-'+j,999);const fq=parseFloat(document.getElementById('oi-f-'+j)?.value)||1;const am=parseFloat(document.getElementById('oi-am-'+j)?.value)||0;if(i>=sv&&i<=ev&&(i-sv)%fq===0){extra+=am;ad('oth',am);}}
   return extra;
 }
 function calcReduce(i){let r=0;for(let j=0;j<4;j++){const wh=document.getElementById('rd-wh-'+j)?.value||'h';const bs=wh==='h'?hA():sA();const sv=gv('rd-s-'+j,999,bs);const ev=gv('rd-e-'+j,999,bs);const am=parseFloat(document.getElementById('rd-am-'+j)?.value)||0;if(i>=sv&&i<=ev)r+=am*12;}return r;}
@@ -3657,20 +3885,22 @@ function bYD(){
     let baseInc=(ret?0:hN*gInc)+(retSp?0:sN*gInc);
     if(ret&&reH.on&&age<reH.end)baseInc+=reH.inc;
     if(retSp&&reS.on&&ageS<reS.end)baseInc+=reS.inc;
+    const wageB=baseInc;
     if(age>=PH.start)baseInc+=PH.tot*gPen;
     if(ageS>=PS.start)baseInc+=PS.tot*gPen;
-    baseInc+=rtIncomeAt('h',age)+rtIncomeAt('s',ageS);   /* 退職金（一括の手取り・年金の手取り） */
+    const penB=baseInc-wageB;
+    const rtnB=rtIncomeAt('h',age)+rtIncomeAt('s',ageS);baseInc+=rtnB;   /* 退職金（一括の手取り・年金の手取り） */
     let incUp=0;
     if(!ret&&iuOn){for(let j=0;j<3;j++){const wh=document.getElementById('iu-wh-'+j)?.value||'h';const bs=wh==='h'?ha:sA();const sv=gv('iu-s-'+j,999,bs);const ev=gv('iu-e-'+j,999,bs);const am=parseFloat(document.getElementById('iu-am-'+j)?.value)||0;if(i>=sv&&i<=ev)incUp+=am;}}
     const reduce=ret?0:calcReduce(i);
-    const extra=calcExtraIncome(i);
+    const XP={};const extra=calcExtraIncome(i,XP);
     const mat=insMatAt(INS,i);   /* 満期保険金：保障期間が満了した年に収入として貯蓄へ回る */
     const inc=baseInc+incUp-reduce+extra+invest+mat;
-    let ev=0;
-    Object.keys(EV).forEach(k=>{const cfg=EV[k];for(let j=0;j<cfg.n;j++){const sv=gv(k+'-s-'+j,999);const em=gv(k+'-e-'+j,999);const fq=parseFloat(document.getElementById(k+'-f-'+j)?.value)||1;const am=parseFloat(document.getElementById(k+'-a-'+j)?.value)||0;if(i>=sv&&i<=em&&(i-sv)%fq===0)ev+=am;}});
+    let ev=0;const eb={};
+    Object.keys(EV).forEach(k=>{const cfg=EV[k];eb[k]=0;for(let j=0;j<cfg.n;j++){const sv=gv(k+'-s-'+j,999);const em=gv(k+'-e-'+j,999);const fq=parseFloat(document.getElementById(k+'-f-'+j)?.value)||1;const am=parseFloat(document.getElementById(k+'-a-'+j)?.value)||0;if(i>=sv&&i<=em&&(i-sv)%fq===0){ev+=am;eb[k]+=am;}}});
     /* 家賃／住宅ローン返済／繰り上げ返済は、購入前・返済期間中・完済後・退職後も含めて年ごとに正確に按分（housingCostAt） */
-    ev+=housingCostAt(i,hy);
-    ev+=Math.round((eduYr[i]||0)*10)/10;
+    eb.house=housingCostAt(i,hy);ev+=eb.house;
+    eb.edu=Math.round((eduYr[i]||0)*10)/10;ev+=eb.edu;
     let lv,sav,liv=0,gz=0,ins=0,gzS=0;
     if(nm){
       /* 新方式：収入＝ライフイベント＋貯蓄＋基本生活費＋保険料＋使途不明金。
@@ -3696,7 +3926,8 @@ function bYD(){
       lv=Math.round((inc-mat-ev-sav)*10)/10;
     }
     const exp=lv+ins+ev+sav,sur=inc-exp;
-    return{age,inc,baseInc,incUp,reduce,extra,invest,mat,lv,liv,gz,gzS,ins,ev,sav,exp,sur};
+    const br={wage:wageB+incUp-reduce,pen:penB,rtn:rtnB,pt:XP.pt||0,chi:XP.chi||0,lc:XP.lc||0,oth:XP.oth||0,inv:invest||0};
+    return{age,inc,baseInc,incUp,reduce,extra,invest,mat,br,eb,lv,liv,gz,gzS,ins,ev,sav,exp,sur};
   }
   /* 初年度（今年）の「貯蓄を差し引いた残り」R0を基準（アンカー）として求める。
      新方式：使途不明金G0＝R0−基本生活費−今年の保険料。以後は生活費・使途不明金を固定し、貯蓄額を毎年の収入に応じて変動させる。
@@ -3834,6 +4065,7 @@ function rCF(){
     ?'金融資産残高＝前年の金融資産残高＋貯蓄額（＝可処分所得－ライフイベント－生活費－保険料－使途不明金）'
     :'金融資産残高＝前年の金融資産残高＋貯蓄額＋（可処分所得－ライフイベント－生活費＋α）')+'＋調整額';
   const lgdC1=document.getElementById('lgd-c1-exp');if(lgdC1)lgdC1.innerHTML=expLegendHTML(nmOn);
+  snapRender();
   const bd=document.getElementById('cf-bd');
   bd.innerHTML=`<div class="cfb-col"><div class="cfb-title">収入内訳</div><div class="cfb-row"><span class="cfb-lbl">世帯手取り年収</span><span class="cfb-val">${baseInc.toLocaleString()}万円</span></div>${d0.incUp>0?`<div class="cfb-row"><span class="cfb-lbl">収入UP</span><span class="cfb-val" style="color:var(--gn)">+${d0.incUp.toLocaleString()}万円</span></div>`:''
 }${d0.reduce>0?`<div class="cfb-row"><span class="cfb-lbl">収入減（産休等）</span><span class="cfb-val" style="color:var(--rd)">-${d0.reduce.toLocaleString()}万円</span></div>`:''
@@ -3872,6 +4104,11 @@ function rCF(){
   bCfTable(sl,startYr,ha,uOn,bals,balsU,sp);
   const un=document.getElementById('cf-unyo-note');if(un)un.innerHTML=uOn?'<br>※ 運用あり：貯蓄額には運用益を含みます（その年の年初の残高×利回り。銀行・財形などの利息も含み、取り崩しで残高が減った年は運用益も小さくなります）。':'';
 }
+/* 可処分所得の内訳（収入の出どころ別）。どの年にも該当がない項目は表示しない */
+const INC_BR=[['wage','給与・再雇用'],['pen','老齢年金'],['rtn','退職金'],['pt','個人・企業年金'],['chi','児童手当'],['lc','住宅ローン控除'],['oth','その他収入（賃貸等）'],['inv','運用益']];
+const EV_BR=[['edu','教育費'],['house','住宅（家賃・ローン）'],['trv','旅行'],['dur','耐久消費財'],['sec2','セカンドライフ'],['oth','その他支出']];
+function evBrKeys(sl){return EV_BR.filter(([k])=>sl.some(d=>d.eb&&Math.abs(d.eb[k]||0)>=0.5));}
+function incBrKeys(sl){return INC_BR.filter(([k])=>sl.some(d=>d.br&&Math.abs(d.br[k]||0)>=0.5));}
 function bCfTable(sl,startYr,ha,uOn,bals,balsU,sp){
   const tb=document.getElementById('cf-table-body');
   if(!tb)return;
@@ -3887,18 +4124,20 @@ function bCfTable(sl,startYr,ha,uOn,bals,balsU,sp){
     rows.push(`<tr><th>${c.name||CN[ci]}年齢</th>${sl.map((_,i)=>{const a=(age0===null?0:age0)+i;return`<td${retCls(i)}>${a<0?'－':a+'歳'}</td>`;}).slice(cfWin.a,cfWin.b).join('')}</tr>`);
   });
   rows.push(`<tr><th>可処分所得</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.inc).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
+  incBrKeys(sl).forEach(([k,lb])=>rows.push(`<tr class="cf-sub"><th style="font-weight:500;color:var(--muted)">（うち）${lb}</th>${sl.map((d,i)=>{const v=d.br?d.br[k]:0;return`<td${retCls(i)} style="color:${Math.abs(v)>=0.5?'inherit':'var(--muted)'}">${Math.abs(v)>=0.5?Math.round(v).toLocaleString()+'万円':'－'}</td>`;}).slice(cfWin.a,cfWin.b).join('')}</tr>`));
   if(sl.some(d=>d.mat>0))rows.push(`<tr><th>（うち満期保険金）</th>${sl.map((d,i)=>`<td${retCls(i)} style="color:${d.mat>0?'var(--gn)':'var(--muted)'}">${d.mat>0?'+'+Math.round(d.mat).toLocaleString()+'万円':'－'}</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
   /* 支出の並び（式の順）：ライフイベント → 貯蓄額 → 生活費 → 保険料 → 使途不明金。収入＝この5つの合計 */
   const evRow=`<tr><th>ライフイベント</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.ev).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`;
+  const evBrRows=evBrKeys(sl).map(([k,lb])=>`<tr class="cf-sub"><th style="font-weight:500;color:var(--muted)">（うち）${lb}</th>${sl.map((d,i)=>{const v=d.eb?d.eb[k]:0;return`<td${retCls(i)} style="color:${Math.abs(v)>=0.5?'inherit':'var(--muted)'}">${Math.abs(v)>=0.5?Math.round(v).toLocaleString()+'万円':'－'}</td>`;}).slice(cfWin.a,cfWin.b).join('')}</tr>`);
   const savRow=`<tr><th>貯蓄額（－は取り崩し）</th>${sl.map((d,i)=>`<td${retCls(i)} style="color:${d.sav>=0?'inherit':'var(--rd)'}">${Math.round(d.sav).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`;
   if(nmOn){
-    rows.push(evRow,savRow);
+    rows.push(evRow,...evBrRows,savRow);
     if(sl.some(d=>d.gzS>0))rows.push(`<tr><th>（うち使途不明金から貯蓄へ）</th>${sl.map((d,i)=>`<td${retCls(i)} style="color:${d.gzS>0?'var(--gn)':'var(--muted)'}">${d.gzS>0?'+'+Math.round(d.gzS).toLocaleString()+'万円':'－'}</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
     rows.push(`<tr><th>生活費</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.liv).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
     rows.push(`<tr><th>保険料</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.ins).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
     rows.push(`<tr><th>${sl.some(d=>d.gzS>0)?'使途不明金（貯蓄に回した残り）':'使途不明金'}</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.gz).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
   }else{
-    rows.push(evRow,savRow);
+    rows.push(evRow,...evBrRows,savRow);
     rows.push(`<tr><th>生活費＋α</th>${sl.map((d,i)=>`<td${retCls(i)} style="color:${d.lv>=0?'inherit':'var(--rd)'}">${Math.round(d.lv).toLocaleString()}万円</td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
   }
   rows.push(`<tr class="cf-adj"><th style="background:#FFF3C4">調整額（FP裁量）</th>${sl.map((d,i)=>`<td${retCls(i)} style="padding:2px 3px;background:#FFF3C4"><input type="text" inputmode="decimal" value="${cfAdjAt(i)||''}" placeholder="0" onchange="cfAdjSet(${i},this.value)" style="width:100%;box-sizing:border-box;text-align:right;border:1.5px solid #E0A800;border-radius:4px;padding:2px 3px;font-size:11px;background:#fff;color:#222"></td>`).slice(cfWin.a,cfWin.b).join('')}</tr>`);
@@ -3973,11 +4212,13 @@ function bTsTable(sl,startYr,ha,tsBy,ba1,ba2,gzp,dI){
     rows.push(`<tr><th>${c.name||CN[ci]}年齢</th>${sl.map((_,i)=>{const a=(age0===null?0:age0)+i;return`<td${retCls(i)}>${a<0?'－':a+'歳'}</td>`;}).join('')}</tr>`);
   });
   rows.push(`<tr><th>可処分所得（現状）</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.inc).toLocaleString()}万円</td>`).join('')}</tr>`);
+  incBrKeys(sl).forEach(([k,lb])=>rows.push(`<tr class="cf-sub"><th style="font-weight:500;color:var(--muted)">（うち）${lb}</th>${sl.map((d,i)=>{const v=d.br?d.br[k]:0;return`<td${retCls(i)} style="color:${Math.abs(v)>=0.5?'inherit':'var(--muted)'}">${Math.abs(v)>=0.5?Math.round(v).toLocaleString()+'万円':'－'}</td>`;}).join('')}</tr>`));
   rows.push(`<tr><th>対策効果</th>${sl.map((_,i)=>{const v=Math.round(tsBy[i]);return`<td${retCls(i)} style="color:${v>0?'var(--gn)':'inherit'}">${v>0?'+':''}${v.toLocaleString()}万円</td>`;}).join('')}</tr>`);
   if(gzp&&gzp.on)rows.push(`<tr><th>使途不明金から積立</th>${sl.map((_,i)=>{const v=Math.round(gzp.by[i]);return`<td${retCls(i)} style="color:${v>0?'var(--gn)':'inherit'}">${v>0?'+'+v.toLocaleString()+'万円':'－'}</td>`;}).join('')}</tr>`);
   {const rt=tsRet(sl.length).map((v,i)=>v+(gzp?gzp.rt[i]:0));if(rt.some(v=>v>0.05))rows.push(`<tr><th>対策資金の運用益</th>${sl.map((_,i)=>`<td${retCls(i)} style="color:${rt[i]>0.05?'var(--gn)':'inherit'}">${rt[i]>0.05?'+'+Math.round(rt[i]).toLocaleString()+'万円':'－'}</td>`).join('')}</tr>`);}
   rows.push(`<tr><th>可処分所得（対策後）</th>${sl.map((d,i)=>`<td${retCls(i)} style="font-weight:700">${Math.round(d.inc+tsBy[i]+dI[i]).toLocaleString()}万円</td>`).join('')}</tr>`);
   rows.push(`<tr><th>ライフイベント</th>${sl.map((d,i)=>`<td${retCls(i)}>${Math.round(d.ev).toLocaleString()}万円</td>`).join('')}</tr>`);
+  evBrKeys(sl).forEach(([k,lb])=>rows.push(`<tr class="cf-sub"><th style="font-weight:500;color:var(--muted)">（うち）${lb}</th>${sl.map((d,i)=>{const v=d.eb?d.eb[k]:0;return`<td${retCls(i)} style="color:${Math.abs(v)>=0.5?'inherit':'var(--muted)'}">${Math.abs(v)>=0.5?Math.round(v).toLocaleString()+'万円':'－'}</td>`;}).join('')}</tr>`));
   if(cfAdjAny())rows.push(`<tr><th>調整額（現状と共通）</th>${sl.map((_,i)=>{const v=cfAdjAt(i);return`<td${retCls(i)} style="color:${v?'#8a6d00':'var(--muted)'}">${v?(v>0?'+':'')+v.toLocaleString()+'万円':'－'}</td>`;}).join('')}</tr>`);
   rows.push(`<tr><th>金融資産残高（現状）</th>${sl.map((_,i)=>`<td${retCls(i)} style="color:${ba1[i]>=0?'var(--ac)':'var(--rd)'}">${ba1[i].toLocaleString()}万円</td>`).join('')}</tr>`);
   rows.push(`<tr><th>金融資産残高（対策後）</th>${sl.map((_,i)=>`<td${retCls(i)} style="font-weight:700;color:${ba2[i]>=0?'var(--ac)':'var(--rd)'}">${ba2[i].toLocaleString()}万円</td>`).join('')}</tr>`);
@@ -4319,6 +4560,7 @@ function showPdfPreview(){
     <div class="page-footer"><span>ライフプランレポート</span><span>${ftNm(hName,sName)}</span></div>
   </div>
 
+  ${ppSnap(hName,sName)}
   ${ppCfNow(hName,sName)}
 
   <!-- P8：対策シミュレーション＋メモ -->
@@ -4622,7 +4864,8 @@ function ppPfProd(withCash){
   return Object.keys(fam).filter(x=>(x!=='cash'||withCash)&&(sum[x]||0)>0.5).map(x=>[fam[x][0],sum[x],fam[x][1],f(sum[x])+'万円']);
 }
 function ppPfName(){const sei=String(S.f.h.name||'').trim().split(/[\s　]+/)[0];return sei?ppEsc(sei)+'家':'ご家庭';}
-function ppSave(){ppLive();}
+var ppEvT=null;
+function ppSave(){ppLive();clearTimeout(ppEvT);ppEvT=setTimeout(()=>{try{bHouseChart();['trv','dur','sec2','oth'].forEach(k=>bEvChart(k));}catch(x){console.error(x);}},300);}
 var ppLT=null;
 function ppLive(){clearTimeout(ppLT);ppLT=setTimeout(ppLiveRun,120);}
 function ppLiveRun(){
@@ -4972,7 +5215,7 @@ function ppDecor(root){
 }
 /* 各ページのタイトル横に区分（はじめに／支出／収入／現状／対策／付録）の帯をつける */
 function ppSections(root){
-  const map=[[/^付録/,'付録','#1a6eb5'],[/最初の一歩/,'まとめ','#8E5BB5'],[/課題点/,'キャッシュフロー','#F59A3C'],[/解決策/,'対策','#7BC043'],[/はじめに|ご相談内容|読み進め方/,'はじめに','#6F9A52'],[/家族構成/,'家族構成','#C99A2E'],[/ライフイベント|生活費|加入中の保険/,'支出','#2F6FB5'],[/収入・退職金|貯蓄・投資|ポートフォリオ|年金/,'収入','#1E9E9A'],[/対策|最初の一歩|必要保障額|高額療養費|入院/,'対策','#7BC043'],[/キャッシュフロー/,'キャッシュフロー','#F59A3C']];
+  const map=[[/^付録/,'付録','#1a6eb5'],[/最初の一歩/,'まとめ','#8E5BB5'],[/現状把握/,'キャッシュフロー','#F59A3C'],[/課題点/,'キャッシュフロー','#F59A3C'],[/解決策/,'対策','#7BC043'],[/はじめに|ご相談内容|読み進め方/,'はじめに','#6F9A52'],[/家族構成/,'家族構成','#C99A2E'],[/ライフイベント|生活費|加入中の保険/,'支出','#2F6FB5'],[/収入・退職金|貯蓄・投資|ポートフォリオ|年金/,'収入','#1E9E9A'],[/対策|最初の一歩|必要保障額|高額療養費|入院/,'対策','#7BC043'],[/キャッシュフロー/,'キャッシュフロー','#F59A3C']];
   root.querySelectorAll('.report-page').forEach(pg=>{
     const h=pg.querySelector('.page-header'),t=pg.querySelector('.page-title');
     if(!h||!t||h.querySelector('.sec-tag'))return;
@@ -5085,6 +5328,7 @@ function printReport(){
 /* ── 年後／歳 表示切替 ── */
 const TU_LABELS={
   'th-h-yr':['購入予定（〇年後）','購入予定（〇歳時点）'],
+  'th-h-ow-py':['繰り上げ返済の時期（〇年後）','繰り上げ返済の時期（〇歳時点）'],
   'th-h-py':['実施時期（購入後〇年後）','実施時期（〇歳時点）'],
   'th-trv-s':['開始（年後）','開始（歳）'],'th-trv-e':['終了（年後）','終了（歳）'],
   'th-dur-s':['開始（年後）','開始（歳）'],'th-dur-e':['終了（年後）','終了（歳）'],
@@ -5116,6 +5360,7 @@ function setTU(newTU){
   const hYrCanon=(hYrRaw===undefined||hYrRaw==='')?0:(oldTU==='age'?parseFloat(hYrRaw)-ha:parseFloat(hYrRaw))||0;
   convVal('h-yr',ha,oldTU,newTU);
   convVal('h-py',ha+hYrCanon,oldTU,newTU);
+  convVal('h-ow-py',ha,oldTU,newTU);
   convVal('lc-st',ha,oldTU,newTU);
   /* 旅行・耐久消費財・セカンドライフ・その他 */
   Object.keys(EV).forEach(k=>{for(let i=0;i<EV[k].n;i++){convVal(k+'-s-'+i,ha,oldTU,newTU);convVal(k+'-e-'+i,ha,oldTU,newTU);}});
@@ -5133,7 +5378,7 @@ function setTU(newTU){
   for(let j=0;j<10;j++){convVal('ts-s-'+j,ha,oldTU,newTU);convVal('ts-e-'+j,ha,oldTU,newTU);}
   convVal('ts-gz-s',ha,oldTU,newTU);convVal('ts-gz-e',ha,oldTU,newTU);
   /* 満期保険金 */
-  for(let ci=0;ci<2;ci++)for(let n=1;n<=3;n++)convVal('gs-yr-'+ci+'-'+n,ha,oldTU,newTU);
+  for(let ci=0;ci<cc;ci++)for(let n=1;n<=gsN(ci);n++)convVal('gs-yr-'+ci+'-'+n,ha,oldTU,newTU);
 
   TU=newTU;
   document.getElementById('tu-b-yr').classList.toggle('a',TU==='yr');
@@ -5225,7 +5470,7 @@ function fpCoverStaff(){
   return `<div style="width:100%;text-align:center;line-height:1.75;margin-top:4px">${co}${nm}<div style="font-size:15px;color:#555;margin-top:2px">${rows.map(r=>`<div>${r}</div>`).join('')}</div></div>`;
 }
 function ftNm(h,s){return hasSp()?`${h} 様・${s} 様`:`${h} 様`;}
-const APP_VER='1.0.0',APP_VER_DATE='2026-10-11';   /* 版数：制度の数字や計算を直したら上げる */
+const APP_VER='1.1.1',APP_VER_DATE='2026-11-04';   /* 版数：制度の数字や計算を直したら上げる */
 const APP_DISCLAIMER='このレポートは、ご入力いただいた内容と一定の前提にもとづく概算のシミュレーションです。将来の収入・支出・運用成果・制度（税・年金・医療・教育費など）を保証するものではなく、実際の金額とは異なる場合があります。特定の金融商品や保険商品の勧誘を目的としたものではありません。内容は、状況の変化に合わせて定期的に見直しましょう。';
 function fpFooter(root){const co=(FP.co||'').trim();root.querySelectorAll('.page-footer span:first-child').forEach(e=>{e.textContent=(co?co+'　ライフプランレポート':'ライフプランレポート')+'　ver.'+APP_VER;});
   const cv=root.querySelector('.report-cover');const pg=cv&&cv.closest('.report-page');if(pg&&!pg.querySelector('.pp-disc')){const d=document.createElement('div');d.className='pp-disc';d.style.cssText='position:absolute;left:56px;right:56px;bottom:68px;font-size:11.5px;line-height:1.6;color:#6b6b67;text-align:left;background:rgba(255,255,255,.88);border-radius:6px;padding:6px 10px';d.textContent=APP_DISCLAIMER;pg.appendChild(d);}}
@@ -5387,6 +5632,7 @@ function applySaveObject(data){
   S.feeN=(data.S&&data.S.feeN)||FEE_PRESET.length;bFee();{const e=document.getElementById('h-fee-pct');if(e)e.value=FEE_DEF_PCT;['h-fee-cash','h-fee-loan','h-fee-last'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});}
   S.cfAdj=(data.S&&data.S.cfAdj&&typeof data.S.cfAdj==='object')?data.S.cfAdj:{};
   S.svx=(data.S&&data.S.svx&&typeof data.S.svx==='object')?data.S.svx:{};svBuildList();bSV();
+  S.gsn=(data.S&&data.S.gsn&&typeof data.S.gsn==='object')?data.S.gsn:{};
   S.nr=(data.S&&data.S.nr&&typeof data.S.nr==='object')?data.S.nr:{pt:5,ky:5,oi:5};bPT();bKY();bOI();
   {const e=document.getElementById('h-cur');if(e)e.value='rent';const e2=document.getElementById('lc-has');if(e2)e2.value='yes';}resetLivForm();resetNhForm();{const e=document.getElementById('fr-s');if(e)e.value='sp';}mhResetForm();resetInflForm();{const a=document.getElementById('lc-rate'),b=document.getElementById('lc-yrs'),c=document.getElementById('lc-st');if(a)a.value=0.7;if(b)b.value=13;if(c)c.value='';}bInsAll();
   rC();bET(true);bCA();bPC();bGS(true);
