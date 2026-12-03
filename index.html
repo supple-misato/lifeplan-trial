@@ -1395,6 +1395,13 @@ setInterval(ihFp,800);ihGo(0);
 
 
 <div style="padding:10px 14px 0;font-size:15px;color:var(--muted)">④ 担当FPからのメッセージ</div><div class="pp-body"><textarea id="pp-stm" rows="3" placeholder="例：今日の数字はゴールではなく、ご家族の未来を描くスタート地点です。" oninput="ppSave()"></textarea></div></div><div class="pp-right"><div class="pp-pvh">▶ 提案書の最後のページ（まとめ）が、こう出力されます</div><div class="pp-lw" data-k="step" data-pick=""><div class="pp-lc"></div></div><div class="pp-pvn">入力すると、すぐここに反映されます</div></div></div></div>
+    <div class="card pp-card"><div class="ch"><div class="ct">自作PDFを提案書の最後に添付</div><div class="cv" style="font-size:14px;font-weight:400">会社案内・補足資料など、お持ちのPDFを提案書の末尾に続けて印刷します</div></div><div class="pp-body" style="padding:12px 14px">
+      <input type="file" id="pp-att-file" accept="application/pdf,.pdf" multiple style="display:none" onchange="ppAttAdd(this)">
+      <button type="button" class="btn-next" style="font-size:14px;padding:6px 14px" onclick="document.getElementById('pp-att-file').click()">＋ PDFを選ぶ</button>
+      <div id="pp-att-msg" style="margin-top:8px;font-size:14.5px;color:var(--muted)"></div>
+      <div id="pp-att-list" style="margin-top:8px"></div>
+      <div style="margin-top:8px;font-size:14px;color:var(--muted);line-height:1.7">・選んだPDFは、この画面を開いている間だけ使えます（書き出しファイルや自動保存には入りません）。お客様ごとに、印刷の前にもう一度選んでください。<br>・A4横のPDFなら用紙にぴったり、縦向きのPDFは用紙の中央に収まります。<br>・提案書のページ番号（◯/◯）には数えません。</div>
+    </div></div>
     <div class="card pp-card"><div class="ch"><div class="ct">エビデンス・ライブラリ</div><div class="cv" style="font-size:14px;font-weight:400">チェックした項目を提案書の末尾に添付</div><button class="btn-next" style="margin-left:auto;font-size:14px;padding:4px 12px" onclick="ppEvDraft()">✎ メッセージ自動生成</button></div><div class="pp-split"><div class="pp-left"><div class="pp-ev" id="pp-evw-gpif"><label class="pp-evl"><input type="checkbox" id="pp-ev-gpif" onchange="ppEvToggle('gpif')">GPIFの資産運用ポートフォリオ</label><div class="pp-evd">国の年金積立金の分散投資の例（国内外の株式・債券を均等に配分）</div><div class="pp-evc"><textarea id="pp-evc-gpif" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-kakei"><label class="pp-evl"><input type="checkbox" id="pp-ev-kakei" onchange="ppEvToggle('kakei')">家計の理想的な支出配分の目安</label><div class="pp-evd">総務省「家計調査」をもとにした、費目別の支出割合</div><div class="pp-evc"><textarea id="pp-evc-kakei" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-nisa"><label class="pp-evl"><input type="checkbox" id="pp-ev-nisa" onchange="ppEvToggle('nisa')">NISA・iDeCoの活用ポイント</label><div class="pp-evd">制度の概要・拠出限度額、ネット／対面の金融機関の違い</div><div class="pp-evc"><textarea id="pp-evc-nisa" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-edu"><label class="pp-evl"><input type="checkbox" id="pp-ev-edu" onchange="ppEvToggle('edu')">教育費の統計データ</label><div class="pp-evd">文部科学省の学習費調査、幼児教育・高校・大学の支援制度、教育ローン・奨学金</div><div class="pp-evc"><textarea id="pp-evc-edu" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-roug"><label class="pp-evl"><input type="checkbox" id="pp-ev-roug" onchange="ppEvToggle('roug')">老後資金と資産形成の必要性</label><div class="pp-evd">高齢夫婦無職世帯の家計収支と、必要な老後資金の目安</div><div class="pp-evc"><textarea id="pp-evc-roug" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-infl"><label class="pp-evl"><input type="checkbox" id="pp-ev-infl" onchange="ppEvToggle('infl')">インフレと実質購買力の関係</label><div class="pp-evd">物価上昇で、今の生活費と預貯金の価値がどう変わるか</div><div class="pp-evc"><textarea id="pp-evc-infl" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div>
       <div style="display:none">自由記述エビデンス（最大3件）</div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-0" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-0" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-1" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-1" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-2" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-2" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div></div><div class="pp-right"><div class="pp-pvh">▶ 付録（エビデンス）のページが、こう出力されます</div><div class="pp-lw" data-k="evid" data-pick=""><div class="pp-lc"></div></div><div class="pp-pvn">入力すると、すぐここに反映されます</div></div></div></div>
   </div>
@@ -4603,6 +4610,7 @@ function showPdfPreview(){
   }catch(e){console.error('pp',e);}
   document.getElementById('pdf-overlay').classList.add('show');
   try{ppOrder(content);ppPack(content);ppFitCfa(content);ppRenumber(content);ppSections(content);ppDecor(content);fpFooter(content);}catch(e){console.error('pp2',e);}
+  try{ppAttPages(content);}catch(e){console.error('ppAtt',e);}
 
   // PDFプレビュー用グラフを描画
   setTimeout(()=>{
@@ -5240,6 +5248,75 @@ function ppRenumber(root){
   });
 }
 
+/* ── 自作PDFを提案書の末尾に添付（ブラウザの中だけで画像にして差し込む。保存はしない） ── */
+var PP_ATT=[];
+var PP_ATT_MAXF=5,PP_ATT_MAXP=60;
+function ppLoadPdfJs(){
+  if(window.__ppPdfJs)return window.__ppPdfJs;
+  const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  window.__ppPdfJs=new Promise((ok,ng)=>{
+    const sc=document.createElement('script');sc.src=B+'pdf.min.js';
+    sc.onload=async()=>{try{
+      const lib=window.pdfjsLib;
+      /* file:// から外部のワーカーを直接起動できないため、取得して内部のURLにする */
+      try{const t=await (await fetch(B+'pdf.worker.min.js')).text();lib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));}
+      catch(e){lib.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.js';}
+      ok(lib);}catch(e){ng(e);}};
+    sc.onerror=()=>ng(new Error('load'));
+    document.head.appendChild(sc);
+  });
+  window.__ppPdfJs.catch(()=>{window.__ppPdfJs=null;});
+  return window.__ppPdfJs;
+}
+function ppAttMsg(t,err){const e=document.getElementById('pp-att-msg');if(e){e.textContent=t||'';e.style.color=err?'#A32D2D':'var(--muted)';}}
+async function ppAttAdd(inp){
+  const files=[...(inp.files||[])];inp.value='';
+  if(!files.length)return;
+  let lib;
+  try{ppAttMsg('PDFを読み込む準備をしています…');lib=await ppLoadPdfJs();}
+  catch(e){ppAttMsg('PDFを読み込む部品を取得できませんでした。インターネットに接続しているか確認して、もう一度お試しください。',true);return;}
+  for(const f of files){
+    if(PP_ATT.length>=PP_ATT_MAXF){ppAttMsg('添付できるのは'+PP_ATT_MAXF+'ファイルまでです。',true);break;}
+    if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){ppAttMsg('「'+f.name+'」はPDFではありません。',true);continue;}
+    try{
+      ppAttMsg('「'+f.name+'」を読み込んでいます…');
+      const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
+      const used=PP_ATT.reduce((a,x)=>a+x.pages.length,0);
+      if(used+doc.numPages>PP_ATT_MAXP){ppAttMsg('「'+f.name+'」を入れると合計'+PP_ATT_MAXP+'ページを超えるため、追加しませんでした。',true);continue;}
+      const pages=[];
+      for(let n=1;n<=doc.numPages;n++){
+        ppAttMsg('「'+f.name+'」'+n+' / '+doc.numPages+' ページ目を読み込んでいます…');
+        const pg=await doc.getPage(n),v0=pg.getViewport({scale:1});
+        const sc=Math.min(3,2200/Math.max(v0.width,v0.height)),vp=pg.getViewport({scale:sc});
+        const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
+        const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+        await pg.render({canvasContext:cx,viewport:vp}).promise;
+        pages.push({src:cv.toDataURL('image/jpeg',0.88),w:cv.width,h:cv.height});
+        cv.width=cv.height=0;
+      }
+      PP_ATT.push({name:f.name,pages,on:true});
+      ppAttMsg('');
+    }catch(e){console.error('ppAtt',e);ppAttMsg('「'+f.name+'」を読み込めませんでした（パスワード付き・破損したPDFの可能性があります）。',true);}
+  }
+  ppAttRender();
+}
+function ppAttRender(){
+  const el=document.getElementById('pp-att-list');if(!el)return;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  el.innerHTML=PP_ATT.map((a,i)=>`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #eee">
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:200px"><input type="checkbox" ${a.on?'checked':''} onchange="PP_ATT[${i}].on=this.checked"><b>${esc(a.name)}</b><span style="color:var(--muted)">（${a.pages.length}ページ）</span></label>
+    <button type="button" class="sv-add" ${i===0?'disabled':''} onclick="ppAttMove(${i},-1)">↑</button>
+    <button type="button" class="sv-add" ${i===PP_ATT.length-1?'disabled':''} onclick="ppAttMove(${i},1)">↓</button>
+    <button type="button" class="sv-add sv-del" onclick="ppAttDel(${i})">✕ 外す</button></div>`).join('');
+}
+function ppAttMove(i,d){const j=i+d;if(j<0||j>=PP_ATT.length)return;const t=PP_ATT[i];PP_ATT[i]=PP_ATT[j];PP_ATT[j]=t;ppAttRender();}
+function ppAttDel(i){PP_ATT.splice(i,1);ppAttRender();}
+/* 提案書の末尾に、選んだPDFのページを差し込む（ページ番号には数えない） */
+function ppAttPages(root){
+  PP_ATT.filter(a=>a.on).forEach(a=>a.pages.forEach((pg,i)=>{
+    root.insertAdjacentHTML('beforeend','<div class="report-page pp-att" style="padding:0!important;height:788px!important;min-height:0!important;max-height:788px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff" data-att="'+a.name.replace(/"/g,'')+' '+(i+1)+'"><img src="'+pg.src+'" alt="" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div>');
+  }));
+}
 function hidePdfPreview(){
   document.getElementById('pdf-overlay').classList.remove('show');
 }
@@ -5472,7 +5549,7 @@ function fpCoverStaff(){
   return `<div style="width:100%;text-align:center;line-height:1.75;margin-top:4px">${co}${nm}<div style="font-size:15px;color:#555;margin-top:2px">${rows.map(r=>`<div>${r}</div>`).join('')}</div></div>`;
 }
 function ftNm(h,s){return hasSp()?`${h} 様・${s} 様`:`${h} 様`;}
-const APP_VER='1.1.1',APP_VER_DATE='2026-11-04';   /* 版数：制度の数字や計算を直したら上げる */
+const APP_VER='1.1.2',APP_VER_DATE='2026-12-03';   /* 版数：制度の数字や計算を直したら上げる */
 const APP_DISCLAIMER='このレポートは、ご入力いただいた内容と一定の前提にもとづく概算のシミュレーションです。将来の収入・支出・運用成果・制度（税・年金・医療・教育費など）を保証するものではなく、実際の金額とは異なる場合があります。特定の金融商品や保険商品の勧誘を目的としたものではありません。内容は、状況の変化に合わせて定期的に見直しましょう。';
 function fpFooter(root){const co=(FP.co||'').trim();root.querySelectorAll('.page-footer span:first-child').forEach(e=>{e.textContent=(co?co+'　ライフプランレポート':'ライフプランレポート')+'　ver.'+APP_VER;});
   const cv=root.querySelector('.report-cover');const pg=cv&&cv.closest('.report-page');if(pg&&!pg.querySelector('.pp-disc')){const d=document.createElement('div');d.className='pp-disc';d.style.cssText='position:absolute;left:56px;right:56px;bottom:68px;font-size:11.5px;line-height:1.6;color:#6b6b67;text-align:left;background:rgba(255,255,255,.88);border-radius:6px;padding:6px 10px';d.textContent=APP_DISCLAIMER;pg.appendChild(d);}}
