@@ -22,18 +22,19 @@ input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:#b0af
 input:-ms-input-placeholder,textarea:-ms-input-placeholder{color:#b0afa9;opacity:1}
 
 /* ─── ヘッダー ─── */
-.app-header{background:var(--text);color:#fff;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.app-header{background:var(--text);color:#fff;padding:4px 24px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:100}
 .app-title{font-size:20px;font-weight:600;letter-spacing:.04em}
 .app-sub{font-size:16px;opacity:.5;margin-top:1px}
 .hbadge{font-size:15px;background:rgba(255,255,255,.15);padding:3px 10px;border-radius:20px}
-.header-right{display:flex;align-items:center;gap:10px}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hbadge,.pdf-btn{white-space:nowrap}
 
 /* PDF出力ボタン */
 .pdf-btn{display:flex;align-items:center;gap:6px;padding:7px 16px;background:#fff;color:var(--text);border:none;border-radius:8px;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity .15s}
 .pdf-btn:hover{opacity:.85}
 .pdf-btn svg{width:14px;height:14px}
-.pdf-btn#btn-export,.pdf-btn#btn-import{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 12px;font-size:15px}
-.pdf-btn#btn-export:hover,.pdf-btn#btn-import:hover{background:rgba(255,255,255,.1);opacity:1}
+.pdf-btn#btn-export,.pdf-btn#btn-import,.pdf-btn#btn-saveas{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 12px;font-size:15px}
+.pdf-btn#btn-export:hover,.pdf-btn#btn-import:hover,.pdf-btn#btn-saveas:hover{background:rgba(255,255,255,.1);opacity:1}
 .pdf-btn#btn-clear{background:transparent;color:#f4b4b4;border:1px solid rgba(244,180,180,.45);padding:7px 12px;font-size:15px}
 .pdf-btn#btn-clear:hover{background:rgba(163,45,45,.25);color:#fff;opacity:1}
 #save-ind{transition:opacity .3s}
@@ -423,6 +424,8 @@ input:checked+.sw-slider:before{transform:translateX(18px)}
 /* ─── PDFプレビュー ─── */
 #pdf-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;justify-content:center;align-items:flex-start;overflow-y:auto;padding:20px}
 #pdf-overlay.show{display:flex}
+.ji-ok{color:#1b7f3b!important}.ji-ng{background:#fde8e8!important;color:#a32d2d!important;font-weight:700}
+.pdf-btn-warn{outline:3px solid #f2a0a0;outline-offset:1px}
 #pdf-overlay.show.pp-thumb{visibility:hidden;pointer-events:none}
 .pp-th{position:relative;width:140px;height:99px;flex:0 0 140px;overflow:hidden;border:1px solid #cfd6dc;border-radius:4px;background:#fff;cursor:zoom-in}
 .pp-th>.pp-th-in{position:absolute;left:0;top:0;width:1123px;height:794px;transform:scale(.1247);transform-origin:0 0;pointer-events:none}
@@ -526,11 +529,13 @@ input:checked+.sw-slider:before{transform:translateX(18px)}
       <button type="button" class="tu-b" id="tu-b-yr" onclick="setTU('yr')">年後</button>
       <button type="button" class="tu-b a" id="tu-b-age" onclick="setTU('age')">歳</button>
     </div>
-    <div class="hbadge" id="save-ind" title="自動保存の状態">－</div>
+    <div class="hbadge" id="save-ind" title="ブラウザの自動保存の状態">－</div>
+    <div class="hbadge ji-ok" id="json-ind" title="JSONファイルへの保存の状態">JSON：保存済み</div>
     <div class="hbadge" id="hd-f">家族 ―</div>
     <div class="hbadge" id="hd-s">入力を開始</div>
-    <button class="pdf-btn" id="btn-export" onclick="exportJSON()" title="現在の入力内容をJSONファイルとして保存">⇩ エクスポート</button>
-    <button class="pdf-btn" id="btn-import" onclick="document.getElementById('import-file').click()" title="JSONファイルから入力内容を復元">⇧ インポート</button>
+    <button class="pdf-btn" id="btn-export" onclick="saveJSON(false)" title="現在の入力内容を、JSONファイルに保存します（Chrome・Edgeでは、同じファイルに上書き）">⇩ JSON保存</button>
+    <button class="pdf-btn" id="btn-saveas" onclick="saveJSON(true)" title="名前や場所を指定して、JSONファイルを保存します">別名で保存</button>
+    <button class="pdf-btn" id="btn-import" onclick="importPick()" title="JSONファイルから入力内容を復元">⇧ インポート</button>
     <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importJSON(this.files[0])">
     <button class="pdf-btn" id="btn-clear" onclick="clearAllData()" title="入力内容をすべて消去して最初からやり直す">🗑 オールクリア</button>
     <button class="pdf-btn" onclick="showPdfPreview()">
@@ -1412,12 +1417,12 @@ setInterval(ihFp,800);ihGo(0);
       <div style="margin-top:6px"><button type="button" class="btn-next" style="font-size:14px;padding:6px 14px" onclick="ppPgReset()">すべてのページを選び、順番を元に戻す</button></div>
       <div style="margin-top:6px;font-size:13.5px;color:var(--muted)">※ セット名の横の「▾」を開くと、ページごとに選べます。自作PDFの添付は、いつも最後に付きます。</div>
     </div></div>
-    <div class="card pp-card"><div class="ch"><div class="ct">自作PDFを提案書の最後に添付</div><div class="cv" style="font-size:14px;font-weight:400">会社案内・補足資料など、お持ちのPDFを提案書の末尾に続けて印刷します</div></div><div class="pp-body" style="padding:12px 14px">
-      <input type="file" id="pp-att-file" accept="application/pdf,.pdf" multiple style="display:none" onchange="ppAttAdd(this)">
-      <button type="button" class="btn-next" style="font-size:14px;padding:6px 14px" onclick="document.getElementById('pp-att-file').click()">＋ PDFを選ぶ</button>
+    <div class="card pp-card"><div class="ch"><div class="ct">自作PDF・画像を提案書に添付</div><div class="cv" style="font-size:14px;font-weight:400">会社案内・補足資料など、お持ちのPDFやPNG・JPEG画像を、提案書に差し込んで印刷します</div></div><div class="pp-body" style="padding:12px 14px">
+      <input type="file" id="pp-att-file" accept="application/pdf,.pdf,image/png,image/jpeg,.png,.jpg,.jpeg" multiple style="display:none" onchange="ppAttAdd(this)">
+      <button type="button" class="btn-next" style="font-size:14px;padding:6px 14px" onclick="document.getElementById('pp-att-file').click()">＋ PDF・画像を選ぶ</button>
       <div id="pp-att-msg" style="margin-top:8px;font-size:14.5px;color:var(--muted)"></div>
       <div id="pp-att-list" style="margin-top:8px"></div>
-      <div style="margin-top:8px;font-size:14px;color:var(--muted);line-height:1.7">・選んだPDFは、この画面を開いている間だけ使えます（書き出しファイルや自動保存には入りません）。お客様ごとに、印刷の前にもう一度選んでください。<br>・A4横のPDFなら用紙にぴったり、縦向きのPDFは用紙の中央に収まります。<br>・提案書のページ番号（◯/◯）には数えません。</div>
+      <div style="margin-top:8px;font-size:14px;color:var(--muted);line-height:1.7">・添付した内容は、<b>JSONファイル（「JSON保存」）に入ります</b>。ブラウザの自動保存には入らないので、保存しないまま閉じると消えます。<br>・入れる位置と順番は、上の「印刷するページ・順番」で決めます（初めは一番最後です）。チェックを外すと、そのファイルだけ印刷されません。<br>・A4横のPDFなら用紙にぴったり、縦向きや画像は用紙の中央に収まります。ページ番号は振りません。</div>
     </div></div>
     <div class="card pp-card"><div class="ch"><div class="ct">エビデンス・ライブラリ</div><div class="cv" style="font-size:14px;font-weight:400">チェックした項目を提案書の末尾に添付</div><button class="btn-next" style="margin-left:auto;font-size:14px;padding:4px 12px" onclick="ppEvDraft()">✎ メッセージ自動生成</button></div><div class="pp-split"><div class="pp-left"><div class="pp-ev" id="pp-evw-gpif"><label class="pp-evl"><input type="checkbox" id="pp-ev-gpif" onchange="ppEvToggle('gpif')">GPIFの資産運用ポートフォリオ</label><div class="pp-evd">国の年金積立金の分散投資の例（国内外の株式・債券を均等に配分）</div><div class="pp-evc"><textarea id="pp-evc-gpif" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-kakei"><label class="pp-evl"><input type="checkbox" id="pp-ev-kakei" onchange="ppEvToggle('kakei')">家計の理想的な支出配分の目安</label><div class="pp-evd">総務省「家計調査」をもとにした、費目別の支出割合</div><div class="pp-evc"><textarea id="pp-evc-kakei" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-nisa"><label class="pp-evl"><input type="checkbox" id="pp-ev-nisa" onchange="ppEvToggle('nisa')">NISA・iDeCoの活用ポイント</label><div class="pp-evd">制度の概要・拠出限度額、ネット／対面の金融機関の違い</div><div class="pp-evc"><textarea id="pp-evc-nisa" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-edu"><label class="pp-evl"><input type="checkbox" id="pp-ev-edu" onchange="ppEvToggle('edu')">教育費の統計データ</label><div class="pp-evd">文部科学省の学習費調査、幼児教育・高校・大学の支援制度、教育ローン・奨学金</div><div class="pp-evc"><textarea id="pp-evc-edu" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-roug"><label class="pp-evl"><input type="checkbox" id="pp-ev-roug" onchange="ppEvToggle('roug')">老後資金と資産形成の必要性</label><div class="pp-evd">高齢夫婦無職世帯の家計収支と、必要な老後資金の目安</div><div class="pp-evc"><textarea id="pp-evc-roug" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div><div class="pp-ev" id="pp-evw-infl"><label class="pp-evl"><input type="checkbox" id="pp-ev-infl" onchange="ppEvToggle('infl')">インフレと実質購買力の関係</label><div class="pp-evd">物価上昇で、今の生活費と預貯金の価値がどう変わるか</div><div class="pp-evc"><textarea id="pp-evc-infl" rows="3" placeholder="この資料に添えるコメント（任意）。例：お客様のご状況をふまえた補足" oninput="ppSave()"></textarea></div></div>
       <div style="display:none">自由記述エビデンス（最大3件）</div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-0" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-0" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-1" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-1" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div><div class="pp-fe" style="display:none"><input type="text" id="pp-fet-2" placeholder="タイトル（例：住宅ローン控除の仕組み）" oninput="ppSave()"><textarea id="pp-fec-2" rows="3" placeholder="内容を記載してください" oninput="ppSave()"></textarea></div></div><div class="pp-right"><div class="pp-pvh">▶ 付録（エビデンス）のページが、こう出力されます</div><div class="pp-lw" data-k="evid" data-pick=""><div class="pp-lc"></div></div><div class="pp-pvn">入力すると、すぐここに反映されます</div></div></div></div>
@@ -4626,8 +4631,7 @@ function showPdfPreview(){
     if(pp.evid)content.insertAdjacentHTML('beforeend',pp.evid);
   }catch(e){console.error('pp',e);}
   document.getElementById('pdf-overlay').classList.add('show');
-  try{ppOrder(content);if(!window.__ppThumb)ppPgApply(content);ppPack(content);ppFitCfa(content);ppRenumber(content);ppSections(content);ppDecor(content);fpFooter(content);}catch(e){console.error('pp2',e);}
-  try{ppAttPages(content);}catch(e){console.error('ppAtt',e);}
+  try{ppOrder(content);ppAttPages(content);if(!window.__ppThumb)ppPgApply(content);ppPack(content);ppFitCfa(content);ppRenumber(content);ppSections(content);ppDecor(content);fpFooter(content);}catch(e){console.error('pp2',e);}
 
   // PDFプレビュー用グラフを描画
   setTimeout(()=>{
@@ -5182,10 +5186,11 @@ const PP_SETS=[
 const PP_PG_WARN=[['cfa2','sim','対策後のキャッシュフロー表は、「対策シミュレーション・まとめ」の説明を前提にしています。'],['cfa2','cft','対策後のキャッシュフロー表は、現状の表と見比べる前提です。']];
 var PP_PG_OPEN={};
 function ppPgState(){let o={};try{o=JSON.parse(document.getElementById('pp-pg-json')?.value||'{}')||{};}catch(e){}return{off:Array.isArray(o.off)?o.off:[],order:Array.isArray(o.order)?o.order:[]};}
-function ppPgOrder(st){const ids=PP_SETS.map(x=>x.id);const o=st.order.filter(i=>ids.includes(i));ids.forEach(i=>{if(!o.includes(i))o.push(i);});return o;}
+function ppPgSets(){return PP_SETS.concat(PP_ATT.map(a=>({id:'att:'+a.id,n:'添付：'+a.name,att:a,pg:[['att:'+a.id,a.name,null]]})));}
+function ppPgOrder(st){const ids=ppPgSets().map(x=>x.id);const o=st.order.filter(i=>ids.includes(i));ids.forEach(i=>{if(!o.includes(i))o.push(i);});return o;}
 function ppPgWrite(st){const e=document.getElementById('pp-pg-json');if(!e)return;e.value=JSON.stringify(st);e.dispatchEvent(new Event('input',{bubbles:true}));ppPgRender();}
 function ppPgToggle(pid,on){const st=ppPgState();st.off=st.off.filter(x=>x!==pid);if(!on)st.off.push(pid);ppPgWrite(st);}
-function ppPgToggleSet(sid,on){const st=ppPgState();const ids=PP_SETS.find(x=>x.id===sid).pg.map(p=>p[0]);st.off=st.off.filter(x=>!ids.includes(x));if(!on)st.off=st.off.concat(ids);ppPgWrite(st);}
+function ppPgToggleSet(sid,on){const st=ppPgState();const ids=ppPgSets().find(x=>x.id===sid).pg.map(p=>p[0]);st.off=st.off.filter(x=>!ids.includes(x));if(!on)st.off=st.off.concat(ids);ppPgWrite(st);}
 function ppPgMove(sid,d){const st=ppPgState();const o=ppPgOrder(st);const i=o.indexOf(sid),j=i+d;if(i<0||j<0||j>=o.length)return;const t=o[i];o[i]=o[j];o[j]=t;st.order=o;ppPgWrite(st);}
 function ppPgReset(){ppPgWrite({off:[],order:[]});}
 function ppPgRender(){
@@ -5193,13 +5198,13 @@ function ppPgRender(){
   const st=ppPgState(),ord=ppPgOrder(st);
   const bt='font-size:15px;padding:2px 10px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer';
   box.innerHTML=ord.map((sid,i)=>{
-    const s=PP_SETS.find(x=>x.id===sid),n=s.pg.length,k=s.pg.filter(p=>!st.off.includes(p[0])).length;
+    const s=ppPgSets().find(x=>x.id===sid),n=s.pg.length,k=s.pg.filter(p=>!st.off.includes(p[0])).length;
     const rows=s.pg.map(p=>{
       const on=!st.off.includes(p[0]);
       const w=PP_PG_WARN.filter(x=>x[0]===p[0]&&on&&st.off.includes(x[1])).map(x=>`<div style="margin:2px 0 0 28px;font-size:13.5px;color:#B8741A">⚠ ${x[2]}</div>`).join('');
       return `<div style="padding:6px 0;border-bottom:1px dashed #e3e8ec"><div style="display:flex;align-items:center;gap:12px"><input type="checkbox" ${on?'checked':''} onchange="ppPgToggle('${p[0]}',this.checked)" style="flex:0 0 auto"><div class="pp-th" data-p="${p[0]}" onclick="ppThumbOpen('${p[0]}')"></div><span style="cursor:pointer;font-size:15px;flex:1" onclick="ppPgToggle('${p[0]}',${on?'false':'true'})">${p[1]}</span></div>${w}</div>`;
     }).join('');
-    return `<details style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:#fff"${PP_PG_OPEN[sid]?' open':''} ontoggle="PP_PG_OPEN['${sid}']=this.open"><summary style="display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;list-style:none"><input type="checkbox" data-s="${sid}" data-k="${k}" data-n="${n}" ${k===n?'checked':''} onclick="event.stopPropagation()" onchange="ppPgToggleSet('${sid}',this.checked)"><b style="font-size:16px">${s.n}</b><span style="font-size:14px;color:var(--muted)">${k}／${n}ページ ▾</span><span style="margin-left:auto;display:flex;gap:6px"><button type="button" style="${bt}" ${i===0?'disabled':''} onclick="event.preventDefault();event.stopPropagation();ppPgMove('${sid}',-1)">↑</button><button type="button" style="${bt}" ${i===ord.length-1?'disabled':''} onclick="event.preventDefault();event.stopPropagation();ppPgMove('${sid}',1)">↓</button></span></summary><div style="padding:2px 14px 8px 36px;border-top:1px solid var(--border)">${rows}</div></details>`;
+    return `<details style="border:1px solid var(--border);border-radius:10px;margin-bottom:8px;background:#fff"${PP_PG_OPEN[sid]?' open':''} ontoggle="PP_PG_OPEN['${sid}']=this.open"><summary style="display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;list-style:none"><input type="checkbox" data-s="${sid}" data-k="${k}" data-n="${n}" ${k===n?'checked':''} onclick="event.stopPropagation()" onchange="ppPgToggleSet('${sid}',this.checked)"><b style="font-size:16px">${s.n}</b><span style="font-size:14px;color:var(--muted)">${s.att?s.att.pages.length+'ページ':k+'／'+n+'ページ'} ▾</span><span style="margin-left:auto;display:flex;gap:6px">${s.att?`<button type="button" style="${bt}" onclick="event.preventDefault();event.stopPropagation();ppAttDel('${s.att.id}')">外す</button>`:''}<button type="button" style="${bt}" ${i===0?'disabled':''} onclick="event.preventDefault();event.stopPropagation();ppPgMove('${sid}',-1)">↑</button><button type="button" style="${bt}" ${i===ord.length-1?'disabled':''} onclick="event.preventDefault();event.stopPropagation();ppPgMove('${sid}',1)">↓</button></span></summary><div style="padding:2px 14px 8px 36px;border-top:1px solid var(--border)">${rows}</div></details>`;
   }).join('');
   box.querySelectorAll('input[data-s]').forEach(c=>{const k=+c.dataset.k,n=+c.dataset.n;c.indeterminate=k>0&&k<n;});
   try{ppThumbFill();}catch(e){}
@@ -5228,16 +5233,20 @@ function ppThumbBuild(){
     try{ppPgRender();}catch(e){}
   },2200);
 }
+function ppThumbArr(id){
+  if(/^att:/.test(id)){const a=PP_ATT.find(x=>'att:'+x.id===id);return a?a.pages.map((_,i)=>{const d=document.createElement('div');d.innerHTML=ppAttPageHtml(a,i);return d.firstChild;}):[];}
+  return PP_THUMBS[id];
+}
 function ppThumbFill(){
   document.querySelectorAll('#pp-pg-box .pp-th[data-p]').forEach(el=>{
-    const id=el.dataset.p,arr=PP_THUMBS[id];
+    const id=el.dataset.p,arr=ppThumbArr(id);
     el.innerHTML='';
     if(arr&&arr.length){const w=document.createElement('div');w.className='pp-th-in';w.appendChild(arr[0].cloneNode(true));el.appendChild(w);el.title='押すと大きく表示します';}
     else{el.classList.add('pp-th-no');el.style.cursor='default';el.textContent=PP_TH_DONE?(id==='apx'?'エビデンスを選ぶと表示されます':'入力すると表示されます'):'作成中…';}
   });
 }
 function ppThumbOpen(id){
-  const arr=PP_THUMBS[id];if(!arr||!arr.length)return;
+  const arr=ppThumbArr(id);if(!arr||!arr.length)return;
   let m=document.getElementById('pp-th-modal');
   if(!m){m=document.createElement('div');m.id='pp-th-modal';m.onclick=e=>{if(e.target===m||e.target.id==='pp-th-close')ppThumbClose();};document.body.appendChild(m);}
   const W=Math.min(1000,window.innerWidth-40),k=W/1123;
@@ -5258,10 +5267,15 @@ function ppPgMatch(t){
   return null;
 }
 function ppPgApply(root){
-  const st=ppPgState(),ord=ppPgOrder(st);
+  const st=ppPgState(),ord=['__cover'].concat(ppPgOrder(st));
   const pg=[...root.querySelectorAll(':scope > .report-page')];
   let prev=['hello','greet'];
-  const info=pg.map((e,i)=>{const t=e.querySelector('.page-title');let m=t?ppPgMatch(t.textContent):null;if(m)prev=m;else m=prev;return{e,pid:m[0],sid:m[1],i};});
+  const info=pg.map((e,i)=>{
+    if(e.dataset&&e.dataset.attid){const id='att:'+e.dataset.attid;return{e,pid:id,sid:id,i};}
+    const t=e.querySelector('.page-title');
+    if(!t)return{e,pid:'__cover',sid:'__cover',i};
+    let m=ppPgMatch(t.textContent);if(m)prev=m;else m=prev;
+    return{e,pid:m[0],sid:m[1],i};});
   const keep=info.filter(x=>{if(st.off.includes(x.pid)){x.e.remove();return false;}return true;});
   keep.sort((a,b)=>ord.indexOf(a.sid)-ord.indexOf(b.sid)||a.i-b.i);
   keep.forEach(x=>root.appendChild(x.e));
@@ -5366,7 +5380,7 @@ function ppRenumber(root){
 
 /* ── 自作PDFを提案書の末尾に添付（ブラウザの中だけで画像にして差し込む。保存はしない） ── */
 var PP_ATT=[];
-var PP_ATT_MAXF=5,PP_ATT_MAXP=60;
+var PP_ATT_MAXF=10,PP_ATT_MAXP=60;
 function ppLoadPdfJs(){
   if(window.__ppPdfJs)return window.__ppPdfJs;
   const B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -5385,19 +5399,41 @@ function ppLoadPdfJs(){
   return window.__ppPdfJs;
 }
 function ppAttMsg(t,err){const e=document.getElementById('pp-att-msg');if(e){e.textContent=t||'';e.style.color=err?'#A32D2D':'var(--muted)';}}
+function ppAttId(){return 'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+async function ppAttAddImage(f){
+  const url=await new Promise((ok,ng)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ng;r.readAsDataURL(f);});
+  const im=await new Promise((ok,ng)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ng;i.src=url;});
+  const sc=Math.min(1,2200/Math.max(im.naturalWidth,im.naturalHeight));
+  const w=Math.round(im.naturalWidth*sc),h=Math.round(im.naturalHeight*sc);
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,w,h);cx.drawImage(im,0,0,w,h);
+  let src=/png/i.test(f.type)?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.9);
+  if(src.length>900000)src=cv.toDataURL('image/jpeg',0.9);
+  cv.width=cv.height=0;
+  return{src,w,h};
+}
 async function ppAttAdd(inp){
   const files=[...(inp.files||[])];inp.value='';
   if(!files.length)return;
-  let lib;
-  try{ppAttMsg('PDFを読み込む準備をしています…');lib=await ppLoadPdfJs();}
-  catch(e){ppAttMsg('PDFを読み込む部品を取得できませんでした。インターネットに接続しているか確認して、もう一度お試しください。',true);return;}
+  let lib=null;
   for(const f of files){
-    if(PP_ATT.length>=PP_ATT_MAXF){ppAttMsg('添付できるのは'+PP_ATT_MAXF+'ファイルまでです。',true);break;}
-    if(!/\.pdf$/i.test(f.name)&&f.type!=='application/pdf'){ppAttMsg('「'+f.name+'」はPDFではありません。',true);continue;}
+    if(PP_ATT.length>=PP_ATT_MAXF){ppAttMsg('添付できるのは'+PP_ATT_MAXF+'件までです。',true);break;}
+    const isPdf=/\.pdf$/i.test(f.name)||f.type==='application/pdf';
+    const isImg=/^image\/(png|jpeg)$/.test(f.type)||/\.(png|jpe?g)$/i.test(f.name);
+    if(!isPdf&&!isImg){ppAttMsg('「'+f.name+'」はPDF・PNG・JPEGではありません。',true);continue;}
+    const used=PP_ATT.reduce((a,x)=>a+x.pages.length,0);
     try{
+      if(isImg){
+        if(used+1>PP_ATT_MAXP){ppAttMsg('合計'+PP_ATT_MAXP+'ページを超えるため、追加しませんでした。',true);continue;}
+        ppAttMsg('「'+f.name+'」を読み込んでいます…');
+        const pg=await ppAttAddImage(f);
+        PP_ATT.push({id:ppAttId(),name:f.name,kind:'img',pages:[pg]});
+        ppAttMsg('');continue;
+      }
+      if(!lib){ppAttMsg('PDFを読み込む準備をしています…');
+        try{lib=await ppLoadPdfJs();}catch(e){ppAttMsg('PDFを読み込む部品を取得できませんでした。インターネットに接続しているか確認して、もう一度お試しください。',true);continue;}}
       ppAttMsg('「'+f.name+'」を読み込んでいます…');
       const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
-      const used=PP_ATT.reduce((a,x)=>a+x.pages.length,0);
       if(used+doc.numPages>PP_ATT_MAXP){ppAttMsg('「'+f.name+'」を入れると合計'+PP_ATT_MAXP+'ページを超えるため、追加しませんでした。',true);continue;}
       const pages=[];
       for(let n=1;n<=doc.numPages;n++){
@@ -5407,31 +5443,32 @@ async function ppAttAdd(inp){
         const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);
         const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
         await pg.render({canvasContext:cx,viewport:vp}).promise;
-        pages.push({src:cv.toDataURL('image/jpeg',0.88),w:cv.width,h:cv.height});
+        pages.push({src:cv.toDataURL('image/jpeg',0.85),w:cv.width,h:cv.height});
         cv.width=cv.height=0;
       }
-      PP_ATT.push({name:f.name,pages,on:true});
+      PP_ATT.push({id:ppAttId(),name:f.name,kind:'pdf',pages});
       ppAttMsg('');
-    }catch(e){console.error('ppAtt',e);ppAttMsg('「'+f.name+'」を読み込めませんでした（パスワード付き・破損したPDFの可能性があります）。',true);}
+    }catch(e){console.error('ppAtt',e);ppAttMsg('「'+f.name+'」を読み込めませんでした（パスワード付き・破損したファイルの可能性があります）。',true);}
   }
-  ppAttRender();
+  ppAttChanged();
 }
+function ppAttKB(a){return Math.round(a.pages.reduce((s,p)=>s+p.src.length,0)*0.75/1024);}
+function ppAttChanged(){ppAttRender();try{ppPgRender();}catch(e){}markDirty();}
 function ppAttRender(){
   const el=document.getElementById('pp-att-list');if(!el)return;
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  el.innerHTML=PP_ATT.map((a,i)=>`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #eee">
-    <label style="display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:200px"><input type="checkbox" ${a.on?'checked':''} onchange="PP_ATT[${i}].on=this.checked"><b>${esc(a.name)}</b><span style="color:var(--muted)">（${a.pages.length}ページ）</span></label>
-    <button type="button" class="sv-add" ${i===0?'disabled':''} onclick="ppAttMove(${i},-1)">↑</button>
-    <button type="button" class="sv-add" ${i===PP_ATT.length-1?'disabled':''} onclick="ppAttMove(${i},1)">↓</button>
-    <button type="button" class="sv-add sv-del" onclick="ppAttDel(${i})">✕ 外す</button></div>`).join('');
+  const tot=PP_ATT.reduce((s,a)=>s+ppAttKB(a),0);
+  el.innerHTML=PP_ATT.map(a=>`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #eee"><span style="flex:1;min-width:200px"><b>${esc(a.name)}</b><span style="color:var(--muted)">（${a.pages.length}ページ・約${ppAttKB(a)>=1024?(ppAttKB(a)/1024).toFixed(1)+'MB':ppAttKB(a)+'KB'}）</span></span><button type="button" class="sv-add sv-del" onclick="ppAttDel('${a.id}')">✕ 外す</button></div>`).join('')
+   +(PP_ATT.length?`<div style="margin-top:6px;font-size:14px;color:var(--muted)">添付の合計：約${tot>=1024?(tot/1024).toFixed(1)+'MB':tot+'KB'}（JSONファイルに入ります）</div>`:'');
 }
-function ppAttMove(i,d){const j=i+d;if(j<0||j>=PP_ATT.length)return;const t=PP_ATT[i];PP_ATT[i]=PP_ATT[j];PP_ATT[j]=t;ppAttRender();}
-function ppAttDel(i){PP_ATT.splice(i,1);ppAttRender();}
-/* 提案書の末尾に、選んだPDFのページを差し込む（ページ番号には数えない） */
+function ppAttDel(id){PP_ATT=PP_ATT.filter(a=>a.id!==id);ppAttChanged();}
+function ppAttPageHtml(a,i){
+  const pg=a.pages[i];
+  return '<div class="report-page pp-att" style="padding:0!important;height:788px!important;min-height:0!important;max-height:788px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff" data-attid="'+a.id+'"><img src="'+pg.src+'" alt="" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div>';
+}
+/* 提案書に、添付したPDF・画像のページを差し込む（ページ番号には数えない。位置は「印刷するページ・順番」で決まる） */
 function ppAttPages(root){
-  PP_ATT.filter(a=>a.on).forEach(a=>a.pages.forEach((pg,i)=>{
-    root.insertAdjacentHTML('beforeend','<div class="report-page pp-att" style="padding:0!important;height:788px!important;min-height:0!important;max-height:788px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff" data-att="'+a.name.replace(/"/g,'')+' '+(i+1)+'"><img src="'+pg.src+'" alt="" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain"></div>');
-  }));
+  PP_ATT.forEach(a=>a.pages.forEach((pg,i)=>root.insertAdjacentHTML('beforeend',ppAttPageHtml(a,i))));
 }
 function hidePdfPreview(){
   document.getElementById('pdf-overlay').classList.remove('show');
@@ -5665,7 +5702,7 @@ function fpCoverStaff(){
   return `<div style="width:100%;text-align:center;line-height:1.75;margin-top:4px">${co}${nm}<div style="font-size:15px;color:#555;margin-top:2px">${rows.map(r=>`<div>${r}</div>`).join('')}</div></div>`;
 }
 function ftNm(h,s){return hasSp()?`${h} 様・${s} 様`:`${h} 様`;}
-const APP_VER='1.2.1',APP_VER_DATE='2026-12-05';   /* 版数：制度の数字や計算を直したら上げる */
+const APP_VER='1.3.0',APP_VER_DATE='2026-12-05';   /* 版数：制度の数字や計算を直したら上げる */
 const APP_DISCLAIMER='このレポートは、ご入力いただいた内容と一定の前提にもとづく概算のシミュレーションです。将来の収入・支出・運用成果・制度（税・年金・医療・教育費など）を保証するものではなく、実際の金額とは異なる場合があります。特定の金融商品や保険商品の勧誘を目的としたものではありません。内容は、状況の変化に合わせて定期的に見直しましょう。';
 function fpFooter(root){const co=(FP.co||'').trim();root.querySelectorAll('.page-footer span:first-child').forEach(e=>{e.textContent=(co?co+'　ライフプランレポート':'ライフプランレポート')+'　ver.'+APP_VER;});
   const cv=root.querySelector('.report-cover');const pg=cv&&cv.closest('.report-page');if(pg&&!pg.querySelector('.pp-disc')){const d=document.createElement('div');d.className='pp-disc';d.style.cssText='position:absolute;left:56px;right:56px;bottom:68px;font-size:11.5px;line-height:1.6;color:#6b6b67;text-align:left;background:rgba(255,255,255,.88);border-radius:6px;padding:6px 10px';d.textContent=APP_DISCLAIMER;pg.appendChild(d);}}
@@ -5721,8 +5758,10 @@ function applyForm(data){
   try{ppEvSync();inSync();acSyncAll();}catch(e){}
 }
 
-function buildSaveObject(){
-  return{v:1,savedAt:new Date().toISOString(),S,cc,TU,lcM,buying:document.getElementById('bsec')?.style.display==='block',form:serializeForm()};
+function buildSaveObject(withAtt){
+  const o={v:1,savedAt:new Date().toISOString(),S,cc,TU,lcM,buying:document.getElementById('bsec')?.style.display==='block',form:serializeForm()};
+  if(withAtt&&PP_ATT.length)o.att=PP_ATT;
+  return o;
 }
 
 
@@ -5833,7 +5872,8 @@ function applySaveObject(data){
   rC();bET(true);bCA();bPC();bGS(true);
   resetRjForm();resetPPForm();resetInForm();
   applyForm(data.form);
-  try{ppPgRender();}catch(e){}
+  PP_ATT=Array.isArray(data.att)?data.att.filter(a=>a&&a.id&&Array.isArray(a.pages)&&a.pages.length):[];
+  try{ppAttRender();ppPgRender();}catch(e){}
   /* 旧データ（生活費に「衣料」の欄があった頃）は、衣料の金額を「生活用品＋衣料」に足して読み込む。合計は変わらない */
   {const oc=parseFloat(String((data.form&&data.form['lv-cloth'])||'').replace(/,/g,''))||0;if(oc>0){const g=document.getElementById('lv-goods');if(g){g.value=(parseFloat(String(g.value).replace(/,/g,''))||0)+oc;try{cLiv();}catch(e){}}}}
   /* 旧データ（塾代：万円/年を6〜18歳に計上）は、1行の入力に引き継ぐ */
@@ -5863,15 +5903,83 @@ function applySaveObject(data){
   return true;
 }
 
-function exportJSON(){
-  const obj=buildSaveObject();
-  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
+/* ── JSONの保存（Chrome・Edgeでは、同じファイルへ上書き保存） ── */
+var DIRTY=false,FILE_HANDLE=null;
+function jsonInd(){
+  const e=document.getElementById('json-ind');
+  if(e){e.textContent=DIRTY?'JSON：未保存':'JSON：保存済み';e.className='hbadge '+(DIRTY?'ji-ng':'ji-ok');}
+  const b=document.getElementById('btn-export');if(b)b.classList.toggle('pdf-btn-warn',DIRTY);
+}
+function markDirty(){DIRTY=true;jsonInd();}
+function markClean(){DIRTY=false;jsonInd();}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='import-file')return;markDirty();}));
+window.addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue='';return '';}});
+function jsonFileName(){
   const nm=(S.f.h.name||'ライフプラン').replace(/[\\/:*?"<>|]/g,'');
-  a.href=url;a.download=`${nm}_lifeplan_${new Date().toISOString().slice(0,10)}.json`;
+  return `${nm}_lifeplan_${new Date().toISOString().slice(0,10)}.json`;
+}
+async function saveJSON(asNew){
+  const obj=buildSaveObject(true);
+  const txt=JSON.stringify(obj,null,(obj.att&&obj.att.length)?0:2);
+  const blob=new Blob([txt],{type:'application/json'});
+  if(window.showSaveFilePicker){
+    const pick=()=>window.showSaveFilePicker({suggestedName:jsonFileName(),types:[{description:'ライフプランのデータ（JSON）',accept:{'application/json':['.json']}}]});
+    try{
+      if(asNew||!FILE_HANDLE)FILE_HANDLE=await pick();
+      else{const pm=await FILE_HANDLE.requestPermission({mode:'readwrite'});if(pm!=='granted')FILE_HANDLE=await pick();}
+      const w=await FILE_HANDLE.createWritable();await w.write(blob);await w.close();
+      markClean();showToast('「'+FILE_HANDLE.name+'」に保存しました。');return true;
+    }catch(e){if(e&&e.name==='AbortError')return false;console.error('save',e);FILE_HANDLE=null;}
+  }
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=jsonFileName();
   document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  markClean();showToast('JSONを保存しました。同じ名前のファイルがあると、別の名前で増えます。古いファイルは削除してください。');
+  return true;
+}
+function exportJSON(){return saveJSON(false);}
+/* 保存していない変更があるとき、確認の窓を出す */
+function ppAsk(msg,btns){
+  return new Promise(res=>{
+    const m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
+    const box=document.createElement('div');
+    box.style.cssText='background:#fff;border-radius:14px;padding:22px 24px;max-width:480px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:16.5px;line-height:1.75';
+    box.innerHTML='<div style="font-weight:700;font-size:18px;margin-bottom:8px">JSONを保存していません</div><div style="margin-bottom:16px">'+msg+'</div>';
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end';
+    btns.forEach((b,i)=>{const bt=document.createElement('button');bt.type='button';bt.textContent=b[0];
+      bt.style.cssText='font-size:16px;padding:9px 16px;border-radius:8px;border:1px solid #bbb;cursor:pointer;background:'+(i===0?'#2b6cb0':'#fff')+';color:'+(i===0?'#fff':'#222')+';font-weight:700';
+      bt.onclick=()=>{m.remove();res(b[1]);};row.appendChild(bt);});
+    box.appendChild(row);m.appendChild(box);document.body.appendChild(m);
+  });
+}
+async function ppConfirmSwitch(what){
+  if(!DIRTY)return true;
+  const r=await ppAsk('保存していない変更があります。'+what+'の前に、JSONを保存しますか？'+(PP_ATT.length?'<br>添付したPDF・画像も、保存しないと消えます。':''),[['保存して続ける','save'],['保存せずに続ける','skip'],['キャンセル','cancel']]);
+  if(r==='cancel')return false;
+  if(r==='save'){const ok=await saveJSON(false);if(!ok)return false;}
+  return true;
+}
+async function ppAfterPrint(){
+  if(!DIRTY)return;
+  const r=await ppAsk('提案書を出力しました。JSONをまだ保存していません。'+(PP_ATT.length?'<br>添付したPDF・画像も、保存しないと消えます。':''),[['今すぐ保存','save'],['あとで','skip']]);
+  if(r==='save')saveJSON(false);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  jsonInd();
+  const _pr=window.printReport;
+  if(typeof _pr==='function')window.printReport=function(){const r=_pr.apply(this,arguments);setTimeout(ppAfterPrint,1500);return r;};
+  const _ca=window.clearAllData;
+  if(typeof _ca==='function')window.clearAllData=async function(){if(await ppConfirmSwitch('オールクリア'))_ca.apply(this,arguments);};
+});
+async function importPick(){
+  if(!(await ppConfirmSwitch('別のデータの読み込み')))return;
+  if(window.showOpenFilePicker){
+    try{const [h]=await window.showOpenFilePicker({types:[{description:'ライフプランのデータ（JSON）',accept:{'application/json':['.json']}}]});importJSON(await h.getFile(),h);return;}
+    catch(e){if(e&&e.name==='AbortError')return;console.error(e);}
+  }
+  document.getElementById('import-file').click();
 }
 function showToast(msg,isError){
   let t=document.getElementById('app-toast');
@@ -5888,14 +5996,14 @@ function showToast(msg,isError){
   clearTimeout(showToast._timer);
   showToast._timer=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},3200);
 }
-function importJSON(file){
+function importJSON(file,handle){
   if(!file)return;
   const reader=new FileReader();
   reader.onload=async(e)=>{
     try{
       const data=JSON.parse(e.target.result);
       const ok=applySaveObject(data);
-      if(ok){await storageSet(JSON.stringify(data));flashSaveIndicator(true);showToast('データを読み込みました。');}
+      if(ok){const d2=Object.assign({},data);delete d2.att;await storageSet(JSON.stringify(d2));flashSaveIndicator(true);FILE_HANDLE=handle||null;markClean();showToast('データを読み込みました。');}
       else{showToast('ファイルの形式が正しくないようです。',true);}
     }catch(err){showToast('読み込みに失敗しました。ファイルが壊れているか、対応していない形式です。',true);}
     document.getElementById('import-file').value='';
@@ -6218,5 +6326,45 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.q
 .gd-shot{width:100%;max-width:760px;border:1px solid #D8DDE3;border-radius:10px;display:block;margin:4px 0 8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .gd-tb2 ol{padding-left:30px}
 </style>
+<style id="trial-expiry-style">
+#trial-lock{position:fixed;inset:0;z-index:5000;background:rgba(26,26,24,.94);display:none;align-items:center;justify-content:center;padding:24px}
+#trial-lock.show{display:flex}
+#trial-lock .tl-box{background:#fff;border-radius:16px;max-width:560px;width:100%;padding:30px 32px;box-shadow:0 12px 50px rgba(0,0,0,.5);font-size:17px;line-height:1.85;color:#1a1a18}
+#trial-lock h2{margin:0 0 10px;font-size:23px}
+#trial-lock .tl-btn{margin-top:14px;font-size:17px;font-weight:700;padding:11px 22px;border-radius:10px;border:0;background:#2b6cb0;color:#fff;cursor:pointer;font-family:inherit}
+#trial-lock .tl-sm{margin-top:12px;font-size:14.5px;color:#666}
+#trial-warn{position:fixed;top:0;left:0;right:0;z-index:4500;background:#e8a317;color:#fff;font-weight:700;font-size:16px;text-align:center;padding:6px 12px;display:none}
+#trial-warn.show{display:block}
+@media print{body.trial-locked>*:not(#trial-lock){display:none!important}}
+</style>
+<script id="trial-expiry">
+(function(){
+  var DAYS=10,KEY='lp_trial_start_v1',MS=86400000;
+  function get(){try{return localStorage.getItem(KEY);}catch(e){}try{return sessionStorage.getItem(KEY);}catch(e){}return null;}
+  function set(v){var ok=false;try{localStorage.setItem(KEY,v);ok=true;}catch(e){}try{sessionStorage.setItem(KEY,v);ok=true;}catch(e){}return ok;}
+  function init(){
+    var now=Date.now(),st=parseInt(get(),10);
+    if(!st||isNaN(st)||st>now){st=now;set(String(st));}
+    var left=st+DAYS*MS-now,days=Math.max(0,Math.ceil(left/MS));
+    var badge=document.getElementById('trial-badge');
+    if(left<=0){
+      document.body.classList.add('trial-locked');
+      var l=document.createElement('div');l.id='trial-lock';l.className='show';
+      l.innerHTML='<div class="tl-box"><h2>トライアル期間が終了しました</h2><div>お試しいただき、ありがとうございました（'+DAYS+'日間）。</div><div style="margin-top:10px">ご入力いただいた内容は、下のボタンから、JSONファイルとして保存できます。</div><button type="button" class="tl-btn" onclick="if(window.saveJSON)saveJSON(true)">⇩ 入力内容をJSONで保存する</button><div style="margin-top:16px">ご購入・ご相談は、株式会社SEL（Supple Education Labo）までお問い合わせください。</div><div class="tl-sm">※ 保存したJSONは、製品版で読み込むと、続きから使えます。</div></div>';
+      document.body.appendChild(l);
+      if(badge)badge.textContent='TRIAL 終了';
+      return;
+    }
+    if(badge)badge.textContent='TRIAL ・ あと'+days+'日';
+    if(days<=3){
+      var w=document.createElement('div');w.id='trial-warn';w.className='show';
+      w.textContent='トライアルは、あと'+days+'日で終了します。入力内容は、「JSON保存」で保存しておくと安心です。';
+      document.body.appendChild(w);
+      var hd=document.querySelector('.app-header');if(hd)hd.style.marginTop='34px';
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>
